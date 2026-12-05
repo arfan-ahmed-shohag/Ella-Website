@@ -1,0 +1,6 @@
+{
+  "name": "Insight Life Care",
+  "description": "Concierge internal medicine and adult primary care practice led by Dr. Chris Nussbaum, MD, FHM in Brandon, Florida, serving Greater Tampa Bay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
