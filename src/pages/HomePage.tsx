@@ -63,14 +63,10 @@ export const HomePage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="pt-2 flex flex-col items-start gap-3">
+              <div className="pt-2">
                 <EditorialButton to={HOME_CONTENT.hero.ctaTo}>
                   {HOME_CONTENT.hero.ctaLabel}
                 </EditorialButton>
-                <p className="inline-flex items-center gap-2 rounded-full bg-bg-soft-green px-3 py-1 text-[13px] font-semibold text-brand-green-text">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-brand-green" aria-hidden="true" />
-                  <span>{HOME_CONTENT.hero.statusText}</span>
-                </p>
               </div>
             </Reveal>
 

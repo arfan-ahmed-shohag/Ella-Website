@@ -88,7 +88,6 @@ export const HOME_CONTENT = {
     ],
     ctaLabel: 'Request Your Free 15-Minute Look-See',
     ctaTo: SITE_CONFIG.configurableLinks.primaryLookSeeCta,
-    statusText: 'Now welcoming new patients.',
   },
   whoWeHelp: {
     eyebrow: 'WHO WE HELP',
