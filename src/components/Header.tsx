@@ -139,7 +139,7 @@ export const Header: React.FC = () => {
     setIsServicesOpen((prev) => !prev);
   };
 
-  const showOpaqueSurface = !isHomepage || isScrolled;
+  const isHomeAtTop = isHomepage && !isScrolled;
 
   // Always keep Header fixed so navigating between Homepage and inner pages never causes a 76px layout jump during exit transitions.
   const positionClass = 'fixed top-0 left-0 right-0';
@@ -153,9 +153,9 @@ export const Header: React.FC = () => {
         className={`${positionClass} z-40 will-change-transform transition-[background-color,border-color,box-shadow] duration-300 ${
           isHeaderHidden ? 'pointer-events-none' : 'pointer-events-auto'
         } ${
-          showOpaqueSurface
-            ? 'border-b border-border-default bg-bg-main shadow-ilc-header'
-            : 'border-b border-border-subtle bg-bg-main'
+          isHomeAtTop
+            ? 'border-b-0 bg-transparent shadow-none'
+            : 'border-b border-border-subtle bg-bg-main shadow-ilc-header'
         }`}
       >
         <div className="ilc-container flex h-[80px] lg:h-[88px] xl:h-[96px] items-center justify-between gap-3 xl:gap-6">
