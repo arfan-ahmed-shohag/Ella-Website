@@ -155,9 +155,9 @@ export const Header: React.FC = () => {
         } ${
           isHomeAtTop
             ? 'border-b-0 bg-transparent shadow-none'
-            : isHomepage
+            : isScrolled
               ? 'border-b-0 bg-bg-main shadow-ilc-header'
-            : 'border-b border-border-subtle bg-bg-main shadow-ilc-header'
+              : 'border-b-0 bg-bg-main shadow-none'
         }`}
       >
         <div className="ilc-container flex h-[80px] lg:h-[88px] xl:h-[96px] items-center justify-between gap-3 xl:gap-6">
