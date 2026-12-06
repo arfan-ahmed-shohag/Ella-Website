@@ -155,6 +155,8 @@ export const Header: React.FC = () => {
         } ${
           isHomeAtTop
             ? 'border-b-0 bg-transparent shadow-none'
+            : isHomepage
+              ? 'border-b-0 bg-bg-main shadow-ilc-header'
             : 'border-b border-border-subtle bg-bg-main shadow-ilc-header'
         }`}
       >
