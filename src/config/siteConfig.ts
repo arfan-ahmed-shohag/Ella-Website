@@ -13,17 +13,19 @@ export interface NavItem {
 
 export const THEME_TOKENS = {
   colors: {
-    primary: 'var(--ilc-primary)',
-    primaryDark: 'var(--ilc-primary-dark)',
-    primaryHover: 'var(--ilc-primary-hover)',
-    ivory: 'var(--ilc-ivory)',
-    surface: 'var(--ilc-white)',
-    beige: 'var(--ilc-beige)',
-    accent: 'var(--ilc-accent)',
-    accentText: 'var(--ilc-accent-text)',
-    ink: 'var(--ilc-ink)',
-    muted: 'var(--ilc-muted)',
+    brandBlue: 'var(--ilc-blue)',
+    brandBlueHover: 'var(--ilc-blue-hover)',
+    brandGreen: 'var(--ilc-green)',
+    brandNavy: 'var(--ilc-navy)',
+    deepBlue: 'var(--ilc-deep-blue)',
+    bodyText: 'var(--ilc-body)',
+    placeholderText: 'var(--ilc-placeholder)',
+    mainBg: 'var(--ilc-bg-main)',
+    softBlueBg: 'var(--ilc-bg-soft-blue)',
+    softGreenBg: 'var(--ilc-bg-soft-green)',
+    cardBg: 'var(--ilc-bg-card)',
     border: 'var(--ilc-border)',
+    subtleBorder: 'var(--ilc-border-subtle)',
   },
   layout: {
     maxContainerWidth: '1280px',
@@ -31,7 +33,7 @@ export const THEME_TOKENS = {
     sectionPaddingDesktop: '80px',
     sectionPaddingTablet: '60px',
     sectionPaddingMobile: '40px',
-    editorialBorderRadius: '4px',
+    editorialBorderRadius: 'var(--ilc-radius)',
   },
 } as const;
 
@@ -40,11 +42,12 @@ export const SITE_CONFIG = {
     name: 'Insight Life Care',
     wordmarkUpper: 'INSIGHT LIFE CARE',
     monogram: 'ILC',
-    descriptor: 'Concierge Internal Medicine',
+    descriptor: 'Concierge Medical Centers',
     tagline: 'For the life you want to keep living.',
     locationShort: 'Brandon, Florida',
     copyright: '© 2026 Insight Life Care. All rights reserved.',
-    isTemporaryBrand: true,
+    logoSrc: '/assets/aistudio/image_f6b1d92c.png',
+    isTemporaryBrand: false,
   },
 
   physician: {
@@ -108,50 +111,59 @@ export const SITE_CONFIG = {
       'Pending final client confirmation on whether the embedded form appears on Homepage, Contact, dedicated /look-see page, or a combination.',
   },
 
-  // Centralized Optimized WebP Image Assets
+  // Locally served WebP photos. Each sourced photo notes its original page.
   images: {
-    // Authentic supplied photograph of Dr. Chris Nussbaum (optimized WebP)
     drNussbaumAuthentic: {
       src: '/assets/images/dr_chris_nussbaum.webp',
       alt: 'Dr. Chris Nussbaum, MD, FHM smiling outdoors along the shoreline',
       caption: 'Dr. Chris Nussbaum, MD, FHM — Internal Medicine Physician',
-      isSupplied: true,
     },
-    heroLounge: {
-      src: '/src/assets/images/hero_concierge_lounge_1796448533775.webp',
-      alt: 'Sunlit private concierge wellness lounge with linen seating and Florida daylight',
-      caption: 'Representational editorial photography — official Insight Life Care photography pending',
-      isSupplied: false,
+    // https://www.insightlifecare.com/chris-nussbaum
+    physicianPortrait: {
+      src: '/assets/images/physician-portrait.webp',
+      alt: 'Dr. Chris Nussbaum smiling in black Insight Life Care scrubs',
+      caption: 'Dr. Chris Nussbaum, MD, FHM — Internal Medicine Physician',
     },
+    // https://www.insightlifecare.com/
+    doctorExam: {
+      src: '/assets/images/doctor-exam.webp',
+      alt: 'Dr. Chris Nussbaum examining a patient with a stethoscope',
+    },
+    // https://www.insightlifecare.com/contact
+    contactPhone: {
+      src: '/assets/images/contact-phone.webp',
+      alt: 'A woman smiling as she talks on the phone and holds a mug',
+    },
+    // https://www.insightlifecare.com/services
     primaryCare: {
-      src: '/src/assets/images/service_primary_care_1796448533785.webp',
-      alt: 'Physician hands resting beside a brushed steel stethoscope and consultation notebook on a walnut desk',
-      caption: 'Representational primary care consultation imagery (official portraits pending)',
-      isSupplied: false,
+      src: '/assets/images/primary-care.webp',
+      alt: 'A clinician examining a woman’s neck in an exam room',
     },
     secondOpinions: {
-      src: '/src/assets/images/service_second_opinions_1796448534670.webp',
-      alt: 'Hands carefully reviewing organized medical folders, diagnostic charts, and notes on a sunlit oak desk',
-      caption: 'Representational medical records and diagnostic review imagery',
-      isSupplied: false,
+      src: '/assets/images/specialist-consultation.webp',
+      alt: 'A clinician discussing paperwork on a clipboard during a consultation',
     },
-    weightHormone: {
-      src: '/src/assets/images/service_weight_hormone_1796448535302.webp',
-      alt: 'Healthy mature couple smiling and walking together along a sunlit Florida coastal park path',
-      caption: 'Representational adult wellness and healthy aging photography',
-      isSupplied: false,
+    nutritionPlanning: {
+      src: '/assets/images/nutrition-planning.webp',
+      alt: 'A nutrition planner surrounded by prepared meals and fruit',
     },
+    hormoneConsultation: {
+      src: '/assets/images/hormone-consultation.webp',
+      alt: 'A clinician in a white coat meeting with an older man across a desk',
+    },
+    seniorCouple: {
+      src: '/assets/images/senior-couple.webp',
+      alt: 'An older couple smiling together',
+    },
+    // https://www.insightlifecare.com/concierge-medicine/house-calls
     houseCalls: {
-      src: '/src/assets/images/service_house_calls_1796448536227.webp',
-      alt: 'Quiet sunlit coastal home living room with warm oak table and soft linen furnishings',
-      caption: 'Representational home care lifestyle imagery',
-      isSupplied: false,
+      src: '/assets/images/house-calls.webp',
+      alt: 'A clinician in blue scrubs talking with an older man on a sofa',
     },
-    consultationStudy: {
-      src: '/src/assets/images/editorial_consultation_study_1796448537162.webp',
-      alt: 'Calm minimalist private study interior with tailored armchair, travertine table, and soft daylight',
-      caption: 'Representational consultation environment — official office photography pending',
-      isSupplied: false,
+    // https://www.insightlifecare.com/about
+    conciergeCare: {
+      src: '/assets/images/concierge-care.webp',
+      alt: 'A clinician in a white coat holding another person’s hands',
     },
   },
 } as const;

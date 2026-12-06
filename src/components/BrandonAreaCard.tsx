@@ -17,26 +17,26 @@ export const BrandonAreaCard: React.FC<BrandonAreaCardProps> = ({
   const directionsUrl = SITE_CONFIG.configurableLinks.verifiedDirectionsUrl;
 
   return (
-    <div className="rounded-editorial border border-hairline bg-surface overflow-hidden">
+    <div className="rounded-editorial border border-border-default bg-bg-card overflow-hidden">
       {/* Header Band */}
-      <div className="bg-beige/55 px-6 py-5 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-bg-soft-blue px-6 py-5 border-b border-border-default flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-ink">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-deep-blue">
             Practice Location
           </span>
-          <p className="m-0 mt-1 font-editorial text-[24px] font-medium text-petrol">
+          <p className="m-0 mt-1 font-editorial text-[24px] font-medium text-brand-navy">
             {SITE_CONFIG.contact.address.building} · Brandon, Florida
           </p>
         </div>
-        <span className="text-[12.5px] font-medium text-muted">Greater Tampa Bay</span>
+        <span className="text-[12.5px] font-medium text-body-text">Greater Tampa Bay</span>
       </div>
 
       {/* Verified Location & Phone Details */}
       <div className="p-6 sm:p-7 flex flex-col gap-5">
         <div className="flex items-start gap-3.5">
-          <MapPin className="mt-1 h-4 w-4 shrink-0 text-gold-ink" aria-hidden="true" />
-          <div className="flex flex-col gap-0.5 text-[15.5px] leading-relaxed text-ink">
-            <p className="font-semibold text-petrol">{SITE_CONFIG.brand.name}</p>
+          <MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
+          <div className="flex flex-col gap-0.5 text-[15.5px] leading-relaxed text-body-text">
+            <p className="font-semibold text-brand-navy">{SITE_CONFIG.brand.name}</p>
             <p>{SITE_CONFIG.contact.address.building}</p>
             <p>{SITE_CONFIG.contact.address.street}</p>
             <p>{SITE_CONFIG.contact.address.cityStateZip}</p>
@@ -44,27 +44,27 @@ export const BrandonAreaCard: React.FC<BrandonAreaCardProps> = ({
         </div>
 
         <div className="flex items-center gap-3.5">
-          <Phone className="h-4 w-4 shrink-0 text-gold-ink" aria-hidden="true" />
+          <Phone className="h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
           <a
             href={SITE_CONFIG.contact.phoneHref}
-            className="tabular-nums text-[15.5px] font-medium text-petrol underline-offset-4 hover:underline"
+            className="tabular-nums text-[15.5px] font-medium text-brand-deep-blue underline-offset-4 transition-colors hover:text-brand-blue-hover hover:underline"
           >
             {SITE_CONFIG.contact.phoneDisplay}
           </a>
         </div>
 
         {/* Service Counties Summary */}
-        <div className="border-t border-hairline pt-4 flex flex-col gap-1.5">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-gold-ink">
+        <div className="border-t border-border-default pt-4 flex flex-col gap-1.5">
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-brand-deep-blue">
             Serving Adults Across
           </p>
-          <p className="text-[15px] text-ink">
+          <p className="text-[15px] text-body-text">
             {SITE_CONFIG.contact.serviceAreas.join(' · ')}
           </p>
         </div>
 
         {/* Configurable Google Maps Directions Slot */}
-        <div className="border-t border-hairline pt-5 flex flex-col gap-3">
+        <div className="border-t border-border-default pt-5 flex flex-col gap-3">
           {directionsUrl ? (
             <EditorialButton
               href={directionsUrl}
@@ -78,10 +78,10 @@ export const BrandonAreaCard: React.FC<BrandonAreaCardProps> = ({
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </EditorialButton>
           ) : (
-            <div className="rounded-editorial border border-hairline bg-ivory/75 p-4 flex items-start gap-3 text-[13.5px] leading-relaxed text-muted">
-              <Navigation className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" aria-hidden="true" />
+            <div className="rounded-editorial border border-border-default bg-bg-soft-blue p-4 flex items-start gap-3 text-[13.5px] leading-relaxed text-body-text">
+              <Navigation className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
               <div className="flex flex-col gap-1">
-                <p className="font-medium text-petrol">
+                <p className="font-medium text-brand-navy">
                   Google Maps Directions Link Pending Verification
                 </p>
                 <p>
@@ -94,18 +94,18 @@ export const BrandonAreaCard: React.FC<BrandonAreaCardProps> = ({
           )}
 
           {showExtendedPendingDetails && (
-            <div className="pt-1 flex flex-col gap-2.5 text-[14px] leading-relaxed text-muted">
+            <div className="pt-1 flex flex-col gap-2.5 text-[14px] leading-relaxed text-body-text">
               <div className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" aria-hidden="true" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
                 <div>
-                  <span className="font-medium text-ink">Office hours: </span>
+                  <span className="font-medium text-brand-navy">Office hours: </span>
                   <span>{SITE_CONFIG.pendingItems.officeHours}</span>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" aria-hidden="true" />
                 <div>
-                  <span className="font-medium text-ink">Directions &amp; parking: </span>
+                  <span className="font-medium text-brand-navy">Directions &amp; parking: </span>
                   <span>{SITE_CONFIG.pendingItems.directionsAndParking}</span>
                 </div>
               </div>

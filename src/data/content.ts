@@ -97,25 +97,21 @@ export const HOME_CONTENT = {
       'Sometimes, getting the care you need means having a physician who has the time to understand more than the immediate problem.',
     cards: [
       {
-        number: '01',
         title: 'You want more time with your doctor',
         description:
           'You have questions, concerns and decisions to make. You want a physician who listens and gives your health the attention it deserves.',
       },
       {
-        number: '02',
         title: "You're managing more than one health concern",
         description:
           'You may be seeing several specialists, managing medications or trying to connect the dots between different diagnoses.',
       },
       {
-        number: '03',
         title: 'You want to be proactive about your health',
         description:
           'You want to understand your risks, make thoughtful choices and take steps that support your health for the years ahead.',
       },
       {
-        number: '04',
         title: 'You want a physician who knows your story',
         description:
           'You value a consistent relationship with a doctor who understands your history and can help guide your care as your needs change.',
@@ -162,7 +158,7 @@ export const HOME_CONTENT = {
           'Individualized medical guidance for weight management and hormone-related concerns, informed by your health history and personal goals.',
         ctaLabel: 'Explore Weight & Hormone Care',
         to: SITE_CONFIG.routes.weightHormone,
-        image: SITE_CONFIG.images.weightHormone,
+        image: SITE_CONFIG.images.nutritionPlanning,
       },
       {
         title: 'House Calls & Hospital Care',

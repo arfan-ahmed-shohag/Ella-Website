@@ -154,18 +154,18 @@ export const Header: React.FC = () => {
           isHeaderHidden ? 'pointer-events-none' : 'pointer-events-auto'
         } ${
           showOpaqueSurface
-            ? 'border-b border-hairline bg-ivory/95 backdrop-blur-md shadow-[0_8px_24px_-18px_rgba(20,45,54,0.16)]'
-            : 'border-b border-transparent bg-transparent'
+            ? 'border-b border-border-default bg-bg-main shadow-ilc-header'
+            : 'border-b border-border-subtle bg-bg-main'
         }`}
       >
-        <div className="ilc-container flex h-[76px] items-center justify-between gap-3 xl:gap-6">
-          {/* Left: Clean Minimalist Wordmark */}
+        <div className="ilc-container flex h-[80px] lg:h-[88px] xl:h-[96px] items-center justify-between gap-3 xl:gap-6">
+          {/* Left: Official Insight Life Care Brand Logo */}
           <Link
             to={SITE_CONFIG.routes.home}
             aria-label="Insight Life Care Home"
-            className="shrink-0 focus-visible:outline-2 focus-visible:outline-gold"
+            className="shrink-0"
           >
-            <Logo variant="dark" />
+            <Logo variant="dark" size="header" />
           </Link>
 
           {/* Center / Right: Single-Line Desktop Navigation */}
@@ -195,8 +195,8 @@ export const Header: React.FC = () => {
                       onClick={handleServicesButtonClick}
                       className={`group relative inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-2 text-[13px] xl:text-[14.5px] font-medium transition-colors duration-200 ${
                         isServicesRoute || isServicesOpen
-                          ? 'text-petrol'
-                          : 'text-ink hover:text-petrol'
+                          ? 'text-brand-deep-blue'
+                          : 'text-brand-navy hover:text-brand-blue-hover'
                       }`}
                     >
                       <span>{item.label}</span>
@@ -208,7 +208,7 @@ export const Header: React.FC = () => {
                       />
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute left-0 bottom-0.5 h-[1px] bg-gold transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`pointer-events-none absolute left-0 bottom-0.5 h-[2px] bg-brand-blue transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isServicesRoute || isServicesOpen
                             ? 'w-full'
                             : 'w-0 group-hover:w-full group-focus-visible:w-full'
@@ -218,7 +218,7 @@ export const Header: React.FC = () => {
 
                     {isServicesOpen && (
                       <div
-                        className="absolute left-0 top-full mt-1 w-[330px] rounded-editorial border border-hairline bg-surface p-2.5 shadow-sm"
+                        className="absolute left-0 top-full mt-1 w-[330px] rounded-editorial border border-border-default bg-bg-card p-2.5 shadow-sm"
                         role="menu"
                       >
                         {item.children.map((child) => (
@@ -227,13 +227,13 @@ export const Header: React.FC = () => {
                             to={child.to}
                             role="menuitem"
                             onClick={() => setIsServicesOpen(false)}
-                            className="block rounded-[3px] px-3.5 py-2.5 transition-colors hover:bg-ivory"
+                            className="block rounded-[3px] px-3.5 py-2.5 transition-colors hover:bg-bg-soft-blue"
                           >
-                            <span className="block text-[14px] font-medium text-petrol">
+                            <span className="block text-[14px] font-medium text-brand-navy">
                               {child.label}
                             </span>
                             {child.description && (
-                              <span className="mt-0.5 block text-[12.5px] leading-snug text-muted">
+                              <span className="mt-0.5 block text-[12.5px] leading-snug text-body-text">
                                 {child.description}
                               </span>
                             )}
@@ -252,7 +252,7 @@ export const Header: React.FC = () => {
                   end={item.to === SITE_CONFIG.routes.home}
                   className={({ isActive }) =>
                     `group relative inline-block whitespace-nowrap shrink-0 py-2 text-[13px] xl:text-[14.5px] font-medium transition-colors duration-200 ${
-                      isActive ? 'text-petrol' : 'text-ink hover:text-petrol'
+                      isActive ? 'text-brand-deep-blue' : 'text-brand-navy hover:text-brand-blue-hover'
                     }`
                   }
                 >
@@ -261,7 +261,7 @@ export const Header: React.FC = () => {
                       <span>{item.label}</span>
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute left-0 bottom-0.5 h-[1px] bg-gold transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`pointer-events-none absolute left-0 bottom-0.5 h-[2px] bg-brand-blue transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
                             ? 'w-full'
                             : 'w-0 group-hover:w-full group-focus-visible:w-full'
@@ -278,7 +278,7 @@ export const Header: React.FC = () => {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to={SITE_CONFIG.configurableLinks.primaryLookSeeCta}
-              className="hidden lg:inline-flex items-center justify-center whitespace-nowrap shrink-0 rounded-editorial bg-petrol px-3.5 py-2 xl:px-4 xl:py-2.5 text-[12.5px] xl:text-[13.5px] font-medium text-surface transition-colors duration-300 hover:bg-petrol-hover"
+              className="ilc-primary-button hidden shrink-0 items-center justify-center whitespace-nowrap rounded-editorial px-3.5 py-2 text-[12.5px] transition-colors duration-300 lg:inline-flex xl:px-4 xl:py-2.5 xl:text-[13.5px]"
             >
               Request Your Free 15-Minute Look-See
             </Link>
@@ -288,7 +288,7 @@ export const Header: React.FC = () => {
               onClick={() => setIsMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={isMobileOpen}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-editorial border border-hairline bg-surface/85 text-petrol lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-editorial border border-border-default bg-bg-soft-blue text-brand-deep-blue lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -304,7 +304,7 @@ export const Header: React.FC = () => {
         aria-hidden={!isMobileOpen}
       >
         <div
-          className="fixed inset-0 bg-petrol-dark/55 backdrop-blur-xs"
+          className="fixed inset-0 bg-brand-navy/35 backdrop-blur-xs"
           onClick={() => setIsMobileOpen(false)}
         />
 
@@ -312,26 +312,26 @@ export const Header: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className={`fixed right-0 top-0 flex h-full w-full max-w-[380px] flex-col bg-ivory shadow-xl transition-transform duration-300 ease-out ${
+          className={`fixed right-0 top-0 flex h-full w-full max-w-[380px] flex-col bg-bg-main shadow-xl transition-transform duration-300 ease-out ${
             isMobileOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <div className="flex h-[76px] items-center justify-between border-b border-hairline px-5">
+          <div className="flex h-[80px] items-center justify-between border-b border-border-default px-5">
             <Link to={SITE_CONFIG.routes.home} onClick={() => setIsMobileOpen(false)}>
-              <Logo variant="dark" />
+              <Logo variant="dark" size="header" />
             </Link>
             <button
               type="button"
               onClick={() => setIsMobileOpen(false)}
               aria-label="Close navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-editorial border border-hairline text-petrol"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-editorial border border-border-default bg-bg-soft-blue text-brand-deep-blue"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
           <div className="flex-1 overflow-y-auto px-5 py-6">
-            <nav aria-label="Mobile links" className="divide-y divide-hairline">
+            <nav aria-label="Mobile links" className="divide-y divide-border-default">
               {NAV_ITEMS.map((item) => {
                 if (item.children) {
                   return (
@@ -340,7 +340,7 @@ export const Header: React.FC = () => {
                         type="button"
                         aria-expanded={isMobileServicesOpen}
                         onClick={() => setIsMobileServicesOpen((prev) => !prev)}
-                        className="flex w-full items-center justify-between py-3 text-left font-editorial text-[24px] text-petrol"
+                        className="flex w-full items-center justify-between py-3 text-left font-editorial text-[24px] text-brand-navy"
                       >
                         <span>{item.label}</span>
                         <ChevronDown
@@ -351,13 +351,13 @@ export const Header: React.FC = () => {
                         />
                       </button>
                       {isMobileServicesOpen && (
-                        <div className="mb-2 space-y-1 border-l border-gold pl-4">
+                        <div className="mb-2 space-y-1 border-l border-brand-green pl-4">
                           {item.children.map((child) => (
                             <Link
                               key={child.label}
                               to={child.to}
                               onClick={() => setIsMobileOpen(false)}
-                              className="block py-2 text-[15px] text-ink hover:text-petrol"
+                              className="block py-2 text-[15px] text-body-text hover:text-brand-blue-hover"
                             >
                               {child.label}
                             </Link>
@@ -376,7 +376,7 @@ export const Header: React.FC = () => {
                     onClick={() => setIsMobileOpen(false)}
                     className={({ isActive }) =>
                       `block py-4 font-editorial text-[24px] ${
-                        isActive ? 'text-petrol font-medium' : 'text-ink'
+                        isActive ? 'text-brand-deep-blue font-medium' : 'text-brand-navy'
                       }`
                     }
                   >
@@ -390,16 +390,16 @@ export const Header: React.FC = () => {
               <Link
                 to={SITE_CONFIG.configurableLinks.primaryLookSeeCta}
                 onClick={() => setIsMobileOpen(false)}
-                className="flex w-full items-center justify-center rounded-editorial bg-petrol px-5 py-3.5 text-center text-[14.5px] font-medium text-surface"
+                className="ilc-primary-button flex w-full items-center justify-center rounded-editorial px-5 py-3.5 text-center text-[14.5px] transition-colors"
               >
                 Request Your Free 15-Minute Look-See
               </Link>
 
               <a
                 href={SITE_CONFIG.contact.phoneHref}
-                className="flex w-full items-center justify-center gap-2 rounded-editorial border border-hairline bg-surface px-5 py-3 text-[15px] font-medium text-petrol"
+                className="flex w-full items-center justify-center gap-2 rounded-editorial border border-brand-deep-blue bg-bg-main px-5 py-3 text-[15px] font-medium text-brand-deep-blue transition-colors hover:bg-bg-soft-blue"
               >
-                <Phone className="h-4 w-4 text-gold-ink" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-brand-green-text" aria-hidden="true" />
                 <span className="tabular-nums">{SITE_CONFIG.contact.phoneDisplay}</span>
               </a>
             </div>

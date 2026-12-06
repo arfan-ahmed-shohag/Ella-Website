@@ -83,7 +83,7 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
 
   const wrapperClasses =
     variant === 'card'
-      ? 'rounded-editorial border border-hairline bg-surface p-6 sm:p-8 lg:p-10'
+      ? 'rounded-editorial border border-border-default bg-bg-card p-6 sm:p-8 lg:p-10'
       : 'w-full';
 
   return (
@@ -101,33 +101,35 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
             className="flex flex-col gap-4"
           >
             <div className="flex items-start gap-3.5">
-              <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-petrol" aria-hidden="true" />
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bg-soft-green text-brand-green-text">
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+              </span>
               <div className="flex flex-col gap-2.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-ink">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-deep-blue">
                   Prototype Demonstration Confirmation
                 </p>
-                <h3 className="font-editorial text-[28px] leading-tight text-petrol">
+                <h3 className="font-editorial text-[28px] leading-tight text-brand-navy">
                   Thank you, {submittedData.name}.
                 </h3>
                 {submittedData.topic && (
-                  <p className="text-[13.5px] font-medium text-gold-ink">
+                  <p className="text-[13.5px] font-medium text-brand-deep-blue">
                     Conversation focus selected: {submittedData.topic}
                   </p>
                 )}
-                <p className="text-[16px] leading-[1.7] text-ink">
+                <p className="text-[16px] leading-[1.7] text-body-text">
                   In the live website, your Look-See inquiry for{' '}
-                  <span className="font-medium text-petrol">{submittedData.email}</span> would be
+                  <span className="font-medium text-brand-navy">{submittedData.email}</span> would be
                   sent to the practice team so {SITE_CONFIG.contact.staffContactName} can reach out
                   to arrange a convenient time for your complimentary 15-minute Look-See with{' '}
                   {SITE_CONFIG.physician.fullName}.
                 </p>
-                <p className="text-[14.5px] leading-[1.6] text-muted">
+                <p className="text-[14.5px] leading-[1.6] text-body-text">
                   This form does not automatically book an appointment. Because this is a design
                   prototype, no personal data has been transmitted or stored. If you would like to
                   speak directly with the practice right away, please call{' '}
                   <a
                     href={SITE_CONFIG.contact.phoneHref}
-                    className="font-medium text-petrol underline underline-offset-4"
+                    className="font-medium text-brand-deep-blue underline underline-offset-4 transition-colors hover:text-brand-blue-hover"
                   >
                     {SITE_CONFIG.contact.phoneDisplay}
                   </a>
@@ -137,7 +139,7 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center border-b border-petrol pb-0.5 text-[14px] font-medium text-petrol transition-opacity hover:opacity-75"
+                    className="inline-flex items-center border-b border-brand-blue pb-0.5 text-[14px] font-medium text-brand-deep-blue transition-colors hover:border-brand-blue-hover hover:text-brand-blue-hover"
                   >
                     Submit another inquiry preview
                   </button>
@@ -158,8 +160,8 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
           >
             {showFocusSelector && (
               <fieldset className="flex flex-col gap-2.5 border-0 p-0 m-0">
-                <legend className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">
-                  What brings you here? <span className="font-normal text-muted">(Optional focus)</span>
+                <legend className="text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-navy">
+                  What brings you here? <span className="font-normal text-body-text">(Optional focus)</span>
                 </legend>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {CONVERSATION_TOPICS.map((topic) => {
@@ -172,16 +174,16 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
                         aria-pressed={isSelected}
                         className={`flex items-center justify-between gap-2 rounded-editorial border px-3.5 py-2.5 text-left text-[13.5px] transition-all duration-200 ${
                           isSelected
-                            ? 'border-petrol bg-ivory font-medium text-petrol'
-                            : 'border-hairline bg-surface text-muted hover:border-gold/70 hover:text-petrol'
+                            ? 'border-brand-green-text bg-bg-soft-green font-medium text-brand-navy'
+                            : 'border-border-default bg-bg-main text-body-text hover:border-brand-blue/70 hover:text-brand-navy'
                         }`}
                       >
                         <span className="leading-snug">{topic}</span>
                         <span
                           className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] border transition-colors ${
                             isSelected
-                              ? 'border-petrol bg-petrol text-surface'
-                              : 'border-hairline bg-transparent'
+                              ? 'border-brand-green-text bg-brand-green text-brand-navy'
+                              : 'border-border-control bg-transparent'
                           }`}
                           aria-hidden="true"
                         >
@@ -197,7 +199,7 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
             <div>
               <label
                 htmlFor="looksee-name"
-                className="block text-[12.5px] font-medium uppercase tracking-[0.14em] text-ink"
+                className="block text-[12.5px] font-medium uppercase tracking-[0.14em] text-brand-navy"
               >
                 Your name
               </label>
@@ -215,18 +217,14 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'looksee-name-error' : undefined}
                   placeholder="Full name"
-                  className="peer w-full rounded-editorial border border-hairline bg-ivory/45 px-4 py-3.5 pr-10 text-[16px] text-ink placeholder:text-muted/60 transition-all duration-300 hover:border-gold/70 focus:border-petrol focus:bg-surface focus:shadow-[0_8px_24px_-12px_rgba(20,45,54,0.22)] focus:outline-none"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 rounded-b-editorial bg-gold transition-transform duration-300 peer-focus:scale-x-100"
+                  className="w-full rounded-editorial border border-border-control bg-bg-main px-4 py-3.5 pr-10 text-[16px] text-brand-navy placeholder:text-placeholder-text transition-colors duration-300 hover:border-brand-deep-blue focus:border-brand-deep-blue shadow-ilc-input-focus"
                 />
                 {isNameValid && !errors.name && (
                   <motion.span
                     initial={{ scale: 0.6, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.2 }}
-                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-ink"
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-brand-green-text"
                   >
                     <Check className="h-4 w-4" aria-hidden="true" />
                   </motion.span>
@@ -247,7 +245,7 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
             <div>
               <label
                 htmlFor="looksee-email"
-                className="block text-[12.5px] font-medium uppercase tracking-[0.14em] text-ink"
+                className="block text-[12.5px] font-medium uppercase tracking-[0.14em] text-brand-navy"
               >
                 Your email address
               </label>
@@ -265,18 +263,14 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'looksee-email-error' : undefined}
                   placeholder="name@example.com"
-                  className="peer w-full rounded-editorial border border-hairline bg-ivory/45 px-4 py-3.5 pr-10 text-[16px] text-ink placeholder:text-muted/60 transition-all duration-300 hover:border-gold/70 focus:border-petrol focus:bg-surface focus:shadow-[0_8px_24px_-12px_rgba(20,45,54,0.22)] focus:outline-none"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 rounded-b-editorial bg-gold transition-transform duration-300 peer-focus:scale-x-100"
+                  className="w-full rounded-editorial border border-border-control bg-bg-main px-4 py-3.5 pr-10 text-[16px] text-brand-navy placeholder:text-placeholder-text transition-colors duration-300 hover:border-brand-deep-blue focus:border-brand-deep-blue shadow-ilc-input-focus"
                 />
                 {isEmailValid && !errors.email && (
                   <motion.span
                     initial={{ scale: 0.6, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.2 }}
-                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-ink"
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-brand-green-text"
                   >
                     <Check className="h-4 w-4" aria-hidden="true" />
                   </motion.span>
@@ -299,7 +293,7 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
               disabled={isSubmitting}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.99 }}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-editorial bg-petrol px-6 py-4 text-[14.5px] font-medium tracking-[0.01em] text-surface shadow-[0_10px_24px_-12px_rgba(20,45,54,0.45)] transition-colors duration-300 hover:bg-petrol-hover disabled:cursor-not-allowed disabled:opacity-65"
+              className="ilc-primary-button group inline-flex w-full items-center justify-center gap-2.5 rounded-editorial px-5 py-4 text-[14.5px] tracking-[0.01em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-65 sm:px-6"
             >
               <span>{isSubmitting ? 'Submitting Request...' : buttonLabel}</span>
               {!isSubmitting && (
@@ -310,11 +304,11 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
               )}
             </motion.button>
 
-            <p className="text-[13.5px] leading-[1.6] text-muted">
+            <p className="text-[13.5px] leading-[1.6] text-body-text">
               Once you submit your details, we will contact you to arrange a convenient time.
             </p>
 
-            <p className="border-t border-hairline pt-4 text-[12.5px] italic leading-[1.6] text-muted">
+            <p className="border-t border-border-default pt-4 text-[12.5px] italic leading-[1.6] text-body-text">
               Please do not include private medical details or urgent health concerns in this form.
               This form is for appointment requests, not medical advice or emergency care.
             </p>

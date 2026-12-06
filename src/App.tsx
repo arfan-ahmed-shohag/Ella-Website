@@ -77,7 +77,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-ivory text-ink">
+        <div className="flex min-h-screen flex-col bg-bg-main text-body-text">
           <Header />
           <main className="flex-1 min-h-[85vh]">
             <AnimatedRoutes />

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 interface ImageWithFallbackProps {
   src: string;
@@ -25,12 +26,13 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   showCaption = false,
   hoverZoom = false,
 }) => {
-  const [hasError, setHasError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const hasError = failedSrc === src;
 
   return (
     <figure className={`m-0 ${className}`}>
       <div
-        className={`relative w-full overflow-hidden rounded-editorial bg-beige border border-hairline/70 ${aspectRatioClass}`}
+        className={`relative w-full overflow-hidden rounded-editorial bg-bg-soft-blue border border-border-default/70 ${aspectRatioClass}`}
       >
         {!hasError ? (
           <img
@@ -40,7 +42,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
             fetchPriority={fetchPriority}
             decoding={loading === 'eager' ? 'sync' : 'async'}
             referrerPolicy="no-referrer"
-            onError={() => setHasError(true)}
+            onError={() => setFailedSrc(src)}
             className={`h-full w-full ${imgClassName} ${
               hoverZoom
                 ? 'transition-transform duration-500 ease-out group-hover:scale-[1.03]'
@@ -48,16 +50,20 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
             }`}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-beige p-6 text-center">
-            <span className="font-editorial text-lg text-petrol">Insight Life Care</span>
-            <span className="mt-1 text-xs uppercase tracking-[0.18em] text-muted">
-              Editorial Photography Placeholder
+          <div className="flex h-full w-full flex-col items-center justify-center bg-bg-soft-blue p-6 text-center">
+            <img
+              src={SITE_CONFIG.brand.logoSrc}
+              alt=""
+              className="h-14 w-auto object-contain opacity-90"
+            />
+            <span className="mt-2 text-xs uppercase tracking-[0.18em] text-body-text">
+              Photo unavailable
             </span>
           </div>
         )}
       </div>
-      {showCaption && caption && (
-        <figcaption className="mt-2.5 text-[12px] leading-snug text-muted">{caption}</figcaption>
+      {showCaption && caption && !hasError && (
+        <figcaption className="mt-2.5 text-[12px] leading-snug text-body-text">{caption}</figcaption>
       )}
     </figure>
   );

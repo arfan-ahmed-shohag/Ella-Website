@@ -33,7 +33,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({
         opacity: 0,
         transition: { duration: 0.3, ease: EXIT_EASE },
       }}
-      className={`w-full ${hasHeaderOffset ? 'pt-[76px]' : ''}`}
+      className={`w-full ${hasHeaderOffset ? 'pt-[80px] lg:pt-[88px] xl:pt-[96px]' : ''}`}
     >
       {children}
     </motion.div>
