@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Clock,
@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   HeartHandshake,
   ArrowRight,
+  Check,
   Star,
   ExternalLink,
   MapPin,
@@ -19,31 +20,39 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import { LookSeeForm } from '../components/LookSeeForm';
 import { GoogleMark, VerifiedBadgeIcon } from '../components/GoogleReviewBadge';
 import { Reveal } from '../components/Reveal';
+import { ServiceExplorer } from '../components/ServiceExplorer';
+import { SectionIntro } from '../components/PageSections';
 import { SITE_CONFIG } from '../config/siteConfig';
 import {
   HOME_CONTENT,
   HOMEPAGE_FAQS,
   PATIENT_REVIEWS,
   SEO_METADATA,
+  type PatientReview,
 } from '../data/content';
+import { ReviewModal } from '../components/ReviewModal';
 
 const WHO_WE_HELP_ICONS = [Clock, Layers, ShieldCheck, HeartHandshake];
 const MEMBERSHIP_ICONS = [Phone, Clock, HeartHandshake];
 
-export const HomePage: React.FC = () => {
-  const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
-  const [reviewsNoticeVisible, setReviewsNoticeVisible] = useState(false);
+const HERO_FACTS = [
+  { value: SITE_CONFIG.physician.practicingSince, label: 'Practicing internal medicine since' },
+  { value: 'FHM', label: 'Fellow of Hospital Medicine' },
+  { value: '24/7', label: 'Member access, per agreement' },
+  { value: '5.0', label: 'Rating from Google reviews' },
+];
 
-  const toggleReview = (id: string) => {
-    setExpandedReviews((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+export const HomePage: React.FC = () => {
+  const [activeReview, setActiveReview] = useState<PatientReview | null>(null);
+  const [reviewsNoticeVisible, setReviewsNoticeVisible] = useState(false);
+  const closeReview = useCallback(() => setActiveReview(null), []);
 
   return (
     <>
       <PageMeta title={SEO_METADATA.home.title} description={SEO_METADATA.home.description} />
 
       {/* 01. HERO SECTION — Fixed header overlays seamlessly; generous top padding clears header */}
-      <section className="border-b border-border-subtle bg-brand-light-gradient pt-[112px] pb-12 md:pt-[128px] md:pb-[64px] lg:pt-[152px] lg:pb-[80px]">
+      <section className="bg-brand-light-gradient pt-[112px] pb-12 md:pt-[128px] md:pb-[64px] lg:pt-[152px] lg:pb-[80px]">
         <div className="ilc-container">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
             <Reveal immediate yOffset={14} className="flex min-w-0 flex-col gap-6">
@@ -53,7 +62,7 @@ export const HomePage: React.FC = () => {
 
               <h1 className="font-editorial text-[40px] font-normal leading-[1.03] tracking-[-0.015em] text-brand-navy sm:text-[54px] lg:text-[64px] xl:text-[72px]">
                 {HOME_CONTENT.hero.headingPrefix}
-                <em className="ilc-hero-emphasis italic">{HOME_CONTENT.hero.headingItalic}</em>
+                <em className="ilc-script">{HOME_CONTENT.hero.headingItalic}</em>
                 {HOME_CONTENT.hero.headingSuffix}
               </h1>
 
@@ -63,10 +72,19 @@ export const HomePage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="pt-2">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
                 <EditorialButton to={HOME_CONTENT.hero.ctaTo}>
                   {HOME_CONTENT.hero.ctaLabel}
                 </EditorialButton>
+                <a
+                  href={SITE_CONFIG.contact.phoneHref}
+                  className="group inline-flex items-center gap-2.5 text-[15px] font-semibold text-brand-navy transition-colors hover:text-brand-deep-blue"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border-default bg-bg-card transition-colors duration-300 group-hover:border-brand-blue">
+                    <Phone className="h-4 w-4 text-brand-green-text" aria-hidden="true" />
+                  </span>
+                  <span className="tabular-nums">{SITE_CONFIG.contact.phoneDisplay}</span>
+                </a>
               </div>
             </Reveal>
 
@@ -84,47 +102,66 @@ export const HomePage: React.FC = () => {
               />
             </Reveal>
           </div>
+
+          <Reveal delay={0.2}>
+            <dl className="mt-14 grid grid-cols-2 border-t border-border-default md:mt-20 lg:grid-cols-4">
+              {HERO_FACTS.map((fact, i) => (
+                <div
+                  key={fact.label}
+                  className={`flex flex-col gap-2 py-6 pr-4 ${
+                    i % 2 === 1 ? 'border-l border-border-default pl-5 lg:pl-8' : ''
+                  } ${i === 2 ? 'border-t border-border-default lg:border-l lg:border-t-0 lg:pl-8' : ''} ${
+                    i === 3 ? 'border-t border-border-default lg:border-t-0' : ''
+                  }`}
+                >
+                  <dt className="order-2 text-[12px] font-medium uppercase leading-snug tracking-[0.14em] text-body-text">
+                    {fact.label}
+                  </dt>
+                  <dd className="order-1 m-0 font-editorial text-[36px] font-normal leading-none text-brand-navy tabular-nums sm:text-[44px]">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </section>
 
       {/* 02. WHO WE HELP — 2 cards per row on tablet & desktop (2x2 editorial grid) */}
       <section className="ilc-section bg-bg-main">
         <div className="ilc-container">
-          <Reveal className="max-w-[740px] flex flex-col gap-4">
-            <p className="ilc-eyebrow text-brand-deep-blue">{HOME_CONTENT.whoWeHelp.eyebrow}</p>
-            <h2 className="font-editorial text-[34px] font-normal leading-[1.15] text-brand-navy sm:text-[42px] lg:text-[52px]">
-              {HOME_CONTENT.whoWeHelp.heading}
-            </h2>
-            <p className="text-[16.5px] leading-[1.72] text-body-text md:text-[18px]">
-              {HOME_CONTENT.whoWeHelp.intro}
-            </p>
+          <Reveal className="max-w-[740px]">
+            <SectionIntro
+              eyebrow={HOME_CONTENT.whoWeHelp.eyebrow}
+              title={HOME_CONTENT.whoWeHelp.heading}
+              intro={HOME_CONTENT.whoWeHelp.intro}
+            />
           </Reveal>
 
-          <div className="mt-10 md:mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-8">
+          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-editorial border border-border-default bg-border-default md:mt-12 md:grid-cols-2">
             {HOME_CONTENT.whoWeHelp.cards.map((card, index) => {
               const IconComponent = WHO_WE_HELP_ICONS[index];
-              const isGreenAccent = index % 2 === 1;
               return (
-                <Reveal
-                  key={card.title}
-                  delay={index * 0.08}
-                  className="h-full"
-                >
-                  <article className="h-full rounded-editorial border border-border-default bg-bg-card p-7 md:p-9 transition-all duration-300 hover:border-brand-blue/65 shadow-ilc-card-hover">
+                <Reveal key={card.title} delay={index * 0.08} className="h-full">
+                  <article className="group relative flex h-full flex-col gap-4 bg-bg-card p-7 transition-colors duration-300 hover:bg-bg-soft-blue sm:p-9 lg:p-10">
                     <span
-                      className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${
-                        isGreenAccent ? 'bg-bg-soft-green text-brand-green-text' : 'bg-bg-blue-tint text-brand-deep-blue'
-                      }`}
                       aria-hidden="true"
-                    >
-                      <IconComponent className="h-5 w-5" strokeWidth={1.6} />
-                    </span>
-                    <h3 className="mt-5 font-editorial text-[26px] font-medium leading-[1.22] text-brand-navy sm:text-[28px]">
+                      className="absolute left-0 top-0 h-full w-[3px] origin-top scale-y-0 bg-brand-green transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
+                    />
+                    <div className="flex items-center justify-between">
+                      <span className="tabular-nums text-[12.5px] font-semibold tracking-[0.18em] text-brand-green-text">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <IconComponent
+                        className="h-6 w-6 text-brand-blue transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
+                        strokeWidth={1.4}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="font-editorial text-[27px] font-medium leading-[1.2] text-brand-navy sm:text-[30px]">
                       {card.title}
                     </h3>
-                    <p className="mt-3 mb-0 text-[16px] leading-[1.72] text-body-text">
-                      {card.description}
-                    </p>
+                    <p className="m-0 text-[16px] leading-[1.72] text-body-text">{card.description}</p>
                   </article>
                 </Reveal>
               );
@@ -171,108 +208,90 @@ export const HomePage: React.FC = () => {
       {/* 04. CARE AND SERVICES */}
       <section className="ilc-section bg-bg-main">
         <div className="ilc-container">
-          <Reveal className="max-w-[700px] flex flex-col gap-4">
-            <p className="ilc-eyebrow text-brand-deep-blue">{HOME_CONTENT.careAndServices.eyebrow}</p>
-            <h2 className="font-editorial text-[34px] font-normal leading-[1.15] text-brand-navy sm:text-[42px] lg:text-[52px]">
-              {HOME_CONTENT.careAndServices.heading}
-            </h2>
-            <p className="text-[16.5px] leading-[1.72] text-body-text md:text-[18px]">
-              {HOME_CONTENT.careAndServices.intro}
-            </p>
-          </Reveal>
-
-          <div className="mt-10 md:mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-            {HOME_CONTENT.careAndServices.cards.map((service, index) => (
-              <Reveal key={service.title} delay={index * 0.07} className="h-full">
-                <article className="group flex h-full flex-col justify-between rounded-editorial border border-border-default bg-bg-card overflow-hidden transition-all duration-300 hover:border-brand-blue/65 hover:bg-bg-soft-blue shadow-ilc-card-hover">
-                  <div>
-                    <Link to={service.to} className="block overflow-hidden">
-                      <ImageWithFallback
-                        src={service.image.src}
-                        alt={service.image.alt}
-                        aspectRatioClass="aspect-[16/10]"
-                        className="rounded-none"
-                        hoverZoom
-                      />
-                    </Link>
-                    <div className="p-6 md:p-8 flex flex-col gap-3">
-                      <h3 className="font-editorial text-[28px] font-normal leading-tight text-brand-navy md:text-[32px]">
-                        {service.title}
-                      </h3>
-                      <p className="text-[16px] leading-[1.7] text-body-text">
-                        {service.description}
-                      </p>
-                      <div className="pt-3">
-                        <Link
-                          to={service.to}
-                          className="editorial-link text-[14.5px] font-medium text-brand-deep-blue transition-colors hover:text-brand-blue-hover"
-                        >
-                          <span>{service.ctaLabel}</span>
-                          <ArrowRight className="h-4 w-4 text-brand-green-text" aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <Reveal className="max-w-[700px]">
+              <SectionIntro
+                eyebrow={HOME_CONTENT.careAndServices.eyebrow}
+                title={HOME_CONTENT.careAndServices.heading}
+                intro={HOME_CONTENT.careAndServices.intro}
+              />
+            </Reveal>
+            <Reveal delay={0.05} className="shrink-0">
+              <EditorialButton to={HOME_CONTENT.careAndServices.moreButtonTo} variant="secondary">
+                {HOME_CONTENT.careAndServices.moreButtonLabel}
+              </EditorialButton>
+            </Reveal>
           </div>
 
-          <Reveal className="mt-12 flex justify-center">
-            <EditorialButton to={HOME_CONTENT.careAndServices.moreButtonTo} variant="secondary">
-              {HOME_CONTENT.careAndServices.moreButtonLabel}
-            </EditorialButton>
-          </Reveal>
+          <div className="mt-10 md:mt-14">
+            <ServiceExplorer />
+          </div>
         </div>
       </section>
 
-      {/* 05. THE MEMBERSHIP — 3 Consolidated Themes Only, Zero Duplicate List, No Pricing */}
-      <section className="ilc-section border-y border-border-default bg-bg-blue-tint">
+      {/* 05. THE MEMBERSHIP — dark band, three themes, no pricing */}
+      <section className="ilc-section ilc-band-dark">
         <div className="ilc-container">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 lg:items-start">
-            <Reveal className="lg:col-span-5 flex flex-col gap-5">
-              <p className="ilc-eyebrow text-brand-deep-blue">{HOME_CONTENT.membership.eyebrow}</p>
-              <h2 className="font-editorial text-[36px] font-normal leading-[1.16] text-brand-navy sm:text-[46px] lg:text-[54px]">
-                {HOME_CONTENT.membership.heading}
-              </h2>
-              <p className="text-[17px] leading-[1.75] text-body-text">
-                {HOME_CONTENT.membership.intro}
-              </p>
-              <p className="text-[15.5px] italic leading-[1.65] text-body-text">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+            <Reveal className="flex flex-col gap-6 lg:col-span-5 lg:sticky lg:top-28">
+              <SectionIntro
+                tone="dark"
+                eyebrow={HOME_CONTENT.membership.eyebrow}
+                title={HOME_CONTENT.membership.heading}
+                intro={HOME_CONTENT.membership.intro}
+              />
+              <p className="border-l-2 border-brand-green pl-4 text-[15.5px] italic leading-[1.65]">
                 {HOME_CONTENT.membership.closingLine}
               </p>
-              <div className="pt-3">
-                <EditorialButton to={HOME_CONTENT.membership.ctaTo}>
+              <div className="pt-2">
+                <EditorialButton to={HOME_CONTENT.membership.ctaTo} variant="light">
                   {HOME_CONTENT.membership.ctaLabel}
                 </EditorialButton>
               </div>
             </Reveal>
 
-            <ul className="divide-y divide-border-default rounded-editorial border border-border-default bg-bg-card px-5 shadow-ilc-card sm:px-7 lg:col-span-7">
-              {HOME_CONTENT.membership.themes.map((theme, index) => {
-                const Icon = MEMBERSHIP_ICONS[index];
-                return (
-                  <li key={theme.number}>
-                    <Reveal
-                      delay={index * 0.08}
-                      className="flex items-start gap-4 py-5 sm:gap-5 sm:py-6"
-                    >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bg-soft-green text-brand-green-text">
-                        <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
-                      </span>
-                      <div className="flex flex-col gap-2">
-                        <h3 className="font-editorial text-[26px] font-medium leading-[1.25] text-brand-navy sm:text-[28px]">
-                          {theme.title}
-                        </h3>
-                        <p className="text-[16px] leading-[1.72] text-body-text">
-                          {theme.description}
-                        </p>
-                      </div>
-                    </Reveal>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="lg:col-span-7">
+              <Reveal>
+                <p className="ilc-eyebrow ilc-eyebrow-plain text-white/80">
+                  {HOME_CONTENT.membership.listLead}
+                </p>
+              </Reveal>
+              <ul className="m-0 mt-5 list-none border-t border-white/15 p-0">
+                {HOME_CONTENT.membership.themes.map((theme, index) => {
+                  const Icon = MEMBERSHIP_ICONS[index];
+                  return (
+                    <li key={theme.number} className="border-b border-white/15">
+                      <Reveal
+                        delay={index * 0.08}
+                        className="group grid grid-cols-[auto_1fr] gap-5 py-7 sm:gap-8 sm:py-9"
+                      >
+                        <span className="tabular-nums font-editorial text-[44px] font-light leading-none text-white/40 transition-colors duration-300 group-hover:text-brand-green sm:text-[56px]">
+                          {theme.number}
+                        </span>
+                        <div className="flex flex-col gap-4">
+                          <h3 className="flex items-center gap-3 font-editorial text-[27px] font-medium leading-[1.2] text-white sm:text-[30px]">
+                            <Icon className="h-5 w-5 shrink-0 text-brand-green" aria-hidden="true" />
+                            {theme.title}
+                          </h3>
+                          <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+                            {theme.points.map((point) => (
+                              <li key={point} className="flex items-start gap-3 text-[16px] leading-[1.6]">
+                                <Check
+                                  className="mt-1 h-4 w-4 shrink-0 text-brand-green"
+                                  strokeWidth={2.5}
+                                  aria-hidden="true"
+                                />
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </Reveal>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -310,7 +329,7 @@ export const HomePage: React.FC = () => {
                       {Array.from({ length: 5 }).map((_, idx) => (
                         <Star
                           key={idx}
-                          className="h-3.5 w-3.5 fill-brand-green text-brand-green-text"
+                          className="h-3.5 w-3.5 fill-brand-green text-brand-green"
                           strokeWidth={1.5}
                           aria-hidden="true"
                         />
@@ -329,9 +348,9 @@ export const HomePage: React.FC = () => {
           <div className="mt-10 md:mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
             {PATIENT_REVIEWS.map((review, index) => {
               const isLong = review.text.length > 260;
-              const isExpanded = Boolean(expandedReviews[review.id]);
-              const displayedText =
-                isLong && !isExpanded ? `${review.text.slice(0, 255).trimEnd()}...` : review.text;
+              const displayedText = isLong
+                ? `${review.text.slice(0, 255).trimEnd()}…`
+                : review.text;
               const initials = review.author
                 .split(/\s+/)
                 .map((part) => part[0])
@@ -350,7 +369,7 @@ export const HomePage: React.FC = () => {
                         {Array.from({ length: review.stars }).map((_, idx) => (
                           <Star
                             key={idx}
-                            className="h-4 w-4 fill-brand-green text-brand-green-text"
+                            className="h-4 w-4 fill-brand-green text-brand-green"
                             strokeWidth={1.5}
                             aria-hidden="true"
                           />
@@ -370,10 +389,17 @@ export const HomePage: React.FC = () => {
                       {isLong && (
                         <button
                           type="button"
-                          onClick={() => toggleReview(review.id)}
-                          className="mt-3 text-[13.5px] font-medium text-brand-deep-blue underline underline-offset-4 transition-colors hover:text-brand-blue-hover"
+                          onClick={() => setActiveReview(review)}
+                          aria-haspopup="dialog"
+                          className="group/more mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-brand-deep-blue transition-colors hover:text-brand-blue-hover"
                         >
-                          {isExpanded ? 'Show less' : 'Read full review'}
+                          <span className="underline decoration-brand-blue/40 underline-offset-4 group-hover/more:decoration-brand-blue">
+                            Read full review
+                          </span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform duration-300 group-hover/more:translate-x-0.5"
+                            aria-hidden="true"
+                          />
                         </button>
                       )}
                     </div>
@@ -609,9 +635,10 @@ export const HomePage: React.FC = () => {
                   ))}
                 </div>
                 <ImageWithFallback
-                  src={SITE_CONFIG.images.conciergeCare.src}
-                  alt={SITE_CONFIG.images.conciergeCare.alt}
+                  src={SITE_CONFIG.images.physicianPortrait.src}
+                  alt={SITE_CONFIG.images.physicianPortrait.alt}
                   aspectRatioClass="aspect-[2/1]"
+                  imgClassName="object-cover object-[center_25%]"
                 />
               </div>
 
@@ -622,6 +649,8 @@ export const HomePage: React.FC = () => {
           </Reveal>
         </div>
       </section>
+
+      <ReviewModal review={activeReview} onClose={closeReview} />
     </>
   );
 };
