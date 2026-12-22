@@ -4,6 +4,7 @@ import { PageMeta } from '../components/PageMeta';
 import { EditorialButton } from '../components/EditorialButton';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { Reveal } from '../components/Reveal';
+import { CtaBand, PageHero } from '../components/PageSections';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { PHYSICIAN_CONTENT, SEO_METADATA } from '../data/content';
 
@@ -16,47 +17,27 @@ export const PhysicianPage: React.FC = () => {
       />
 
       {/* 01. HERO */}
-      <section className="ilc-section bg-brand-light-gradient">
-        <div className="ilc-container">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-            <Reveal immediate yOffset={14} className="lg:col-span-6 flex flex-col gap-6">
-              <p className="ilc-eyebrow text-brand-deep-blue">{PHYSICIAN_CONTENT.hero.eyebrow}</p>
-              <h1 className="font-editorial text-[40px] font-light leading-[1.12] text-brand-navy sm:text-[54px] lg:text-[68px]">
-                {PHYSICIAN_CONTENT.hero.heading}
-              </h1>
-              <p className="border-l-2 border-brand-green pl-4 text-[17.5px] font-semibold text-brand-navy">
-                {PHYSICIAN_CONTENT.hero.physicianName}
-              </p>
-              <div className="flex flex-col gap-4 text-[17px] leading-[1.72] text-body-text">
-                {PHYSICIAN_CONTENT.hero.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <div className="pt-2">
-                <EditorialButton
-                  to={SITE_CONFIG.configurableLinks.primaryLookSeeCta}
-                  variant="primary"
-                >
-                  {PHYSICIAN_CONTENT.hero.ctaLabel}
-                </EditorialButton>
-              </div>
-            </Reveal>
-
-            <Reveal immediate delay={0.12} yOffset={16} className="lg:col-span-6">
-              <ImageWithFallback
-                src={SITE_CONFIG.images.physicianPortrait.src}
-                alt={SITE_CONFIG.images.physicianPortrait.alt}
-                caption={SITE_CONFIG.images.physicianPortrait.caption}
-                aspectRatioClass="aspect-[4/3]"
-                imgClassName="object-cover object-top"
-                loading="eager"
-                fetchPriority="high"
-                showCaption
-              />
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[
+          { label: 'Home', to: SITE_CONFIG.routes.home },
+          { label: 'About Dr. Nussbaum' },
+        ]}
+        eyebrow={PHYSICIAN_CONTENT.hero.eyebrow}
+        title={PHYSICIAN_CONTENT.hero.heading}
+        lead={PHYSICIAN_CONTENT.hero.paragraphs}
+        image={SITE_CONFIG.images.physicianPortrait}
+        imgClassName="object-cover object-top"
+        facts={[
+          { value: SITE_CONFIG.physician.practicingSince, label: 'Practicing internal medicine since' },
+          { value: SITE_CONFIG.physician.credentials, label: 'Fellow of Hospital Medicine' },
+          { value: 'Brandon', label: 'Serving Greater Tampa Bay, Florida' },
+        ]}
+        actions={
+          <EditorialButton to={SITE_CONFIG.configurableLinks.primaryLookSeeCta} variant="primary">
+            {PHYSICIAN_CONTENT.hero.ctaLabel}
+          </EditorialButton>
+        }
+      />
 
       {/* 02. MEDICAL PHILOSOPHY */}
       <section className="ilc-section bg-bg-main">
@@ -76,8 +57,15 @@ export const PhysicianPage: React.FC = () => {
                 {PHYSICIAN_CONTENT.philosophy.heading}
               </h2>
               <div className="flex flex-col gap-4 text-[17px] leading-[1.72] text-body-text">
-                {PHYSICIAN_CONTENT.philosophy.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
+                {PHYSICIAN_CONTENT.philosophy.paragraphs.map((p, i) => (
+                  <p
+                    key={p}
+                    className={
+                      i === 0 ? 'font-editorial text-[26px] italic leading-[1.35] text-brand-deep-blue' : ''
+                    }
+                  >
+                    {p}
+                  </p>
                 ))}
               </div>
             </Reveal>
@@ -160,29 +148,13 @@ export const PhysicianPage: React.FC = () => {
       </section>
 
       {/* 05. FINAL INVITATION */}
-      <section className="ilc-section bg-bg-soft-blue">
-        <Reveal className="mx-auto max-w-[820px] px-5 text-center flex flex-col items-center gap-5">
-          <p className="ilc-eyebrow text-brand-deep-blue">
-            {PHYSICIAN_CONTENT.finalInvitation.eyebrow}
-          </p>
-          <h2 className="font-editorial text-[36px] font-normal leading-[1.14] text-brand-navy sm:text-[48px]">
-            {PHYSICIAN_CONTENT.finalInvitation.heading}
-          </h2>
-          <div className="flex flex-col gap-3 text-[17px] leading-[1.72] text-body-text">
-            {PHYSICIAN_CONTENT.finalInvitation.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <div className="pt-3">
-            <EditorialButton
-              to={SITE_CONFIG.configurableLinks.primaryLookSeeCta}
-              variant="primary"
-            >
-              {PHYSICIAN_CONTENT.finalInvitation.ctaLabel}
-            </EditorialButton>
-          </div>
-        </Reveal>
-      </section>
+      <CtaBand
+        eyebrow={PHYSICIAN_CONTENT.finalInvitation.eyebrow}
+        heading={PHYSICIAN_CONTENT.finalInvitation.heading}
+        paragraphs={PHYSICIAN_CONTENT.finalInvitation.paragraphs}
+        ctaLabel={PHYSICIAN_CONTENT.finalInvitation.ctaLabel}
+        className="bg-bg-main pt-0 md:pt-0 lg:pt-0"
+      />
     </>
   );
 };

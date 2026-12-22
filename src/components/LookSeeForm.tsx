@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { CheckCircle2, AlertCircle, ArrowRight, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SITE_CONFIG } from '../config/siteConfig';
@@ -9,6 +9,8 @@ const CONVERSATION_TOPICS = [
   'Weight & Hormone Care',
   'General Practice Questions',
 ] as const;
+
+const MESSAGE_LIMIT = 500;
 
 interface LookSeeFormProps {
   buttonLabel?: string;
@@ -23,6 +25,8 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const messageId = useId();
   const [selectedTopic, setSelectedTopic] = useState<string>(CONVERSATION_TOPICS[0]);
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -78,6 +82,7 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
     setSubmittedData(null);
     setName('');
     setEmail('');
+    setMessage('');
     setErrors({});
   };
 
@@ -286,6 +291,36 @@ export const LookSeeForm: React.FC<LookSeeFormProps> = ({
                   <span>{errors.email}</span>
                 </p>
               )}
+            </div>
+
+            <div>
+              <label
+                htmlFor={messageId}
+                className="flex items-baseline justify-between gap-3 text-[12.5px] font-medium uppercase tracking-[0.14em] text-brand-navy"
+              >
+                <span>
+                  Your message{' '}
+                  <span className="font-normal normal-case tracking-normal text-body-text">(optional)</span>
+                </span>
+                <span
+                  className={`tabular-nums text-[12px] font-normal normal-case tracking-normal ${
+                    message.length >= MESSAGE_LIMIT ? 'text-danger' : 'text-placeholder-text'
+                  }`}
+                  aria-hidden="true"
+                >
+                  {message.length}/{MESSAGE_LIMIT}
+                </span>
+              </label>
+              <textarea
+                id={messageId}
+                name="message"
+                rows={4}
+                maxLength={MESSAGE_LIMIT}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell us briefly what you would like to talk about, or the best time to reach you."
+                className="mt-2 block w-full resize-y rounded-editorial border border-border-control bg-bg-main px-4 py-3.5 text-[16px] leading-[1.6] text-brand-navy placeholder:text-placeholder-text transition-colors duration-300 hover:border-brand-deep-blue focus:border-brand-deep-blue shadow-ilc-input-focus"
+              />
             </div>
 
             <motion.button

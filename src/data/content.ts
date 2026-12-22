@@ -31,11 +31,6 @@ export const SEO_METADATA = {
     description:
       'Meet Dr. Chris Nussbaum, an experienced internist in Brandon, FL. Learn about his approach to internal medicine, complex diagnoses and connected patient care.',
   },
-  secondOpinions: {
-    title: 'Second Opinions & Complex Medical Care in Brandon, FL | Insight Life Care',
-    description:
-      'Need a second medical opinion in Brandon, FL? Dr. Chris Nussbaum offers thoughtful internal medicine review for complex diagnoses, multiple conditions and difficult medical decisions.',
-  },
   contact: {
     title: 'Contact Insight Life Care | Concierge Doctor in Brandon, FL',
     description:
@@ -55,16 +50,6 @@ export const SEO_METADATA = {
     title: 'Care and Services | Insight Life Care in Brandon, FL',
     description:
       'Explore personalized adult primary care, second opinions, weight and hormone guidance, and coordinated care at Insight Life Care.',
-  },
-  weightHormone: {
-    title: 'Weight & Hormone Management | Insight Life Care',
-    description:
-      'Individualized medical guidance for weight management and hormone-related concerns at Insight Life Care in Brandon, FL.',
-  },
-  houseCalls: {
-    title: 'House Calls & Hospital Care | Insight Life Care',
-    description:
-      'Learn about house-call support for eligible Elite Care members and physician coordination during hospital stays at Insight Life Care.',
   },
   privacyPolicy: {
     title: 'Privacy Policy | Insight Life Care',
@@ -134,40 +119,6 @@ export const HOME_CONTENT = {
     heading: 'Thoughtful care for the health questions that matter.',
     intro:
       'From everyday primary care to more complex medical concerns, Insight Life Care brings a connected approach to your health.',
-    cards: [
-      {
-        title: 'Adult Primary Care',
-        description:
-          'Personalized care, preventive screenings and ongoing guidance for the health concerns and decisions that arise throughout adulthood.',
-        ctaLabel: 'Explore Primary Care',
-        to: SITE_CONFIG.routes.membership,
-        image: SITE_CONFIG.images.primaryCare,
-      },
-      {
-        title: 'Second Opinions & Complex Diagnosis',
-        description:
-          "When a diagnosis is unclear or the pieces of your medical history don't seem to fit together, a fresh, thoughtful review can help you understand your options.",
-        ctaLabel: 'Explore Second Opinions',
-        to: SITE_CONFIG.routes.secondOpinions,
-        image: SITE_CONFIG.images.secondOpinions,
-      },
-      {
-        title: 'Weight & Hormone Management',
-        description:
-          'Individualized medical guidance for weight management and hormone-related concerns, informed by your health history and personal goals.',
-        ctaLabel: 'Explore Weight & Hormone Care',
-        to: SITE_CONFIG.routes.weightHormone,
-        image: SITE_CONFIG.images.nutritionPlanning,
-      },
-      {
-        title: 'House Calls & Hospital Care',
-        description:
-          'Additional support for eligible patients who need care at home, as well as physician coordination and continuity when a hospital stay occurs.',
-        ctaLabel: 'Explore House Calls & Hospital Care',
-        to: SITE_CONFIG.routes.houseCallsHospital,
-        image: SITE_CONFIG.images.houseCalls,
-      },
-    ],
     moreButtonLabel: 'View More Services',
     moreButtonTo: SITE_CONFIG.routes.services,
   },
@@ -176,24 +127,32 @@ export const HOME_CONTENT = {
     heading: 'A more connected relationship with your physician.',
     intro:
       "Concierge medicine is about more than having a doctor's number. It's about having a physician who knows your health history, has time to understand your concerns and can help you navigate your care.",
+    listLead: 'Depending on your membership, your care may include:',
+    // The eight points from the approved homepage copy, grouped into the
+    // three benefit themes the homepage layout calls for.
     themes: [
       {
         number: '01',
-        title: 'Direct physician access',
-        description:
-          'Direct communication with your physician—including 24/7 access as outlined in your membership agreement—alongside same-day or next-day appointment availability.',
+        title: 'Access',
+        points: [
+          'Direct access to your physician, including 24/7 communication.',
+          'Same-day or next-day appointment availability.',
+          'Telemedicine and remote monitoring.',
+        ],
       },
       {
         number: '02',
-        title: 'More time and personalized attention',
-        description:
-          'Unhurried appointments built around personalized preventive and primary care, supported by telemedicine and remote monitoring when appropriate.',
+        title: 'Time and attention',
+        points: ['Unhurried appointments.', 'Personalized preventive and primary care.'],
       },
       {
         number: '03',
-        title: 'Continuity and coordinated care',
-        description:
-          'Coordination with specialists and other healthcare providers, continued physician involvement during hospital stays, and house calls with eligible Elite Care membership.',
+        title: 'Continuity',
+        points: [
+          'Coordination with specialists and other healthcare providers.',
+          'Continued physician involvement during hospital stays.',
+          'House calls with eligible Elite Care membership.',
+        ],
       },
     ],
     closingLine: 'The right membership depends on the level of access and services that best fit your needs.',
@@ -479,109 +438,6 @@ export const PHYSICIAN_CONTENT = {
   },
 };
 
-export const SECOND_OPINIONS_CONTENT = {
-  hero: {
-    eyebrow: 'COMPLEX MEDICAL CARE · BRANDON, FL',
-    heading: "When the medical picture isn't adding up, take another look.",
-    paragraphs: [
-      'Sometimes the hardest part of a health problem is not finding a doctor. It is getting someone to step back, look at all the information and understand how the pieces fit together.',
-      'You may have seen several specialists, received different explanations or been left with questions about a diagnosis or treatment plan.',
-      'Dr. Chris Nussbaum brings decades of internal medicine and hospital medicine experience to complex medical concerns. He takes the time to review the history, consider the available information and help you understand the questions and decisions in front of you.',
-    ],
-    primaryCtaLabel: 'Request a Conversation',
-    secondaryCtaLabel: `Call ${SITE_CONFIG.contact.phoneDisplay}`,
-  },
-  closerLook: {
-    eyebrow: 'WHEN YOU NEED A CLOSER LOOK',
-    heading: 'Sometimes a fresh review can make the picture clearer.',
-    intro:
-      'A second opinion is not about proving another physician wrong. It is an opportunity to look carefully at the information, understand the reasoning behind a diagnosis and consider whether there are questions or options that deserve further attention.',
-    listLead: 'You may be looking for another perspective because:',
-    reasons: [
-      "Your symptoms have continued, but you still don't have a clear explanation.",
-      'You have received different opinions from different specialists.',
-      'You are managing several medical conditions at once.',
-      'Your treatment plan has become complicated.',
-      'You are taking multiple medications and want someone to review how they fit together.',
-      'You have been given a diagnosis or treatment recommendation and want to understand it more fully.',
-      'You are preparing for an important medical decision and want to ask better-informed questions.',
-    ],
-    closing: 'These situations deserve time and careful thought.',
-  },
-  approach: {
-    eyebrow: 'A DIFFERENT WAY TO APPROACH A COMPLEX MEDICAL CONCERN',
-    heading: 'Start with the history, not just the latest symptom.',
-    paragraphs: [
-      'A medical problem can look very different when someone has the opportunity to review the full history.',
-      "Dr. Nussbaum's approach begins with understanding what has happened so far: your symptoms, previous diagnoses, test results, medications, specialist recommendations and the concerns that remain unresolved.",
-      'From there, he can help you make sense of the information, identify questions that may need further investigation and understand the options available to you.',
-      'The aim is not to promise an immediate answer. It is to give the problem the attention and clinical reasoning it deserves.',
-    ],
-    processHeading: 'What a second-opinion review may involve',
-    steps: [
-      {
-        number: '01',
-        title: 'Understanding your medical history',
-        description:
-          'A careful conversation about your symptoms, diagnoses, previous treatment and what has brought you to seek another opinion.',
-      },
-      {
-        number: '02',
-        title: 'Reviewing available records',
-        description:
-          'Relevant medical records, test results, imaging reports, medication lists and specialist notes can help provide a fuller picture.',
-      },
-      {
-        number: '03',
-        title: 'Looking at how the pieces fit together',
-        description:
-          'When several conditions or specialists are involved, it is important to consider how one part of your health may affect another.',
-      },
-      {
-        number: '04',
-        title: 'Discussing your questions and options',
-        description:
-          'Dr. Nussbaum can explain his assessment, discuss areas that may need further attention and help you understand possible next steps.',
-      },
-      {
-        number: '05',
-        title: 'Connecting the next steps',
-        description:
-          'Where appropriate, this may include recommendations for further evaluation, specialist input or follow-up with your existing medical team.',
-      },
-    ],
-  },
-  hospitalExperience: {
-    eyebrow: 'EXPERIENCE THAT INCLUDES THE HOSPITAL SIDE OF MEDICINE',
-    heading: 'Understanding complex care from the inside.',
-    paragraphs: [
-      "Dr. Nussbaum's experience spans adult primary care and hospital medicine, including years spent building and leading Hillsborough County's first hospitalist group.",
-      'That experience gives him a broader perspective on how medical conditions, treatments and decisions intersect and how important it is for patients to have someone consider the whole picture.',
-    ],
-  },
-  hospitalStay: {
-    eyebrow: 'WHEN A HOSPITAL STAY IS PART OF THE STORY',
-    heading: 'Your care should not become disconnected when you are admitted.',
-    paragraphs: [
-      'If an Insight Life Care member is hospitalized, Dr. Nussbaum stays involved while the hospitalist team manages day-to-day inpatient care.',
-      'He helps coordinate with the hospital team, shares important medical history, supports patients and families through care decisions, and reviews medication changes and follow-up needs after discharge.',
-    ],
-    boldLine: 'The goal is to keep your care connected, from hospital admission through the transition home.',
-    ctaLabel: 'Learn About Hospital Care',
-    ctaTo: SITE_CONFIG.routes.membership,
-  },
-  faqHeading: 'Questions About Second Opinions and Complex Care',
-  finalInvitation: {
-    eyebrow: 'START WITH A CONVERSATION',
-    heading: "You don't have to figure out every question on your own.",
-    paragraphs: [
-      "If a diagnosis remains unclear, several medical opinions have left you uncertain or a treatment decision deserves another look, start by telling us what's going on.",
-      'The practice can explain whether a second-opinion consultation is appropriate and what information would be needed.',
-    ],
-    primaryCtaLabel: 'Request a Conversation',
-  },
-};
-
 export const CONTACT_CONTENT = {
   hero: {
     eyebrow: 'CONTACT INSIGHT LIFE CARE · BRANDON, FL',
@@ -630,8 +486,8 @@ export const CONTACT_CONTENT = {
       'Insight Life Care is located in Brandon and serves patients across the Greater Tampa Bay area, including Hillsborough, Pasco and Polk counties.',
   },
   notReady: {
-    eyebrow: 'NOT READY TO REQUEST A LOOK-SEE?',
-    heading: 'Speak directly with our team.',
+    eyebrow: 'Call the office',
+    heading: 'Not ready to request a Look-See?',
     paragraph:
       'You are welcome to call the office with questions about the practice, membership options or the services offered.',
     familyNote:

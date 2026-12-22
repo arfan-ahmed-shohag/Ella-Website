@@ -1,0 +1,640 @@
+{
+  "services": [
+    {
+      "slug": "adult-primary-care",
+      "number": "01",
+      "title": "Adult Primary Care",
+      "summary": "Personalized care, preventive screenings and ongoing guidance for the health concerns and decisions that arise throughout adulthood.",
+      "menuDescription": "Personalized concierge internal medicine and ongoing primary care.",
+      "ctaLabel": "Explore Primary Care",
+      "image": {
+        "src": "/assets/images/primary-care.webp",
+        "alt": "A clinician examining a woman’s neck in an exam room"
+      },
+      "detail": {
+        "meta": {
+          "title": "Adult Primary Care in Brandon, FL | Insight Life Care",
+          "description": "Personalized adult primary care with Dr. Chris Nussbaum in Brandon, FL: preventive care, chronic condition management, medication review and coordination with specialists."
+        },
+        "sections": [
+          "overview",
+          "focus",
+          "fit",
+          "faq"
+        ],
+        "hero": {
+          "eyebrow": "Adult primary care · Brandon, FL",
+          "heading": "A more personal approach to primary care.",
+          "lead": [
+            "Good primary care takes more than a few minutes and a quick look at your chart. It takes time to understand your health, listen to your concerns and make decisions with the full picture in mind.",
+            "At Insight Life Care, Dr. Chris Nussbaum provides membership-based concierge internal medicine for adults in Brandon and the Greater Tampa Bay area. You have a physician who knows your history, makes time for your questions and remains involved as your health needs change."
+          ],
+          "image": {
+            "src": "/assets/images/primary-care.webp",
+            "alt": "A clinician examining a woman’s neck in an exam room"
+          }
+        },
+        "facts": [
+          {
+            "value": "1984",
+            "label": "Practicing internal medicine since"
+          },
+          {
+            "value": "24/7",
+            "label": "Member access, as outlined in your agreement"
+          },
+          {
+            "value": "Same / next",
+            "label": "Day appointment availability"
+          }
+        ],
+        "overview": {
+          "eyebrow": "Primary care that starts with listening",
+          "heading": "Your health deserves more than a rushed appointment.",
+          "paragraphs": [
+            "Most people don't have just one health question. There may be a new symptom, a medication that isn't working as expected, a family history worth discussing or several specialists looking at different parts of the same problem.",
+            "When appointments are brief and care is fragmented, it can be difficult to step back and understand how everything fits together.",
+            "Dr. Nussbaum approaches internal medicine by looking at the whole picture. He takes the time to understand your medical history, ask the questions that matter and help you make informed decisions about your care.",
+            "Whether you're managing an ongoing condition, staying ahead of potential health concerns or simply looking for a physician who knows you, the relationship is built around continuity."
+          ]
+        },
+        "atAGlance": [
+          {
+            "label": "Led by",
+            "value": "Dr. Chris Nussbaum, MD, FHM"
+          },
+          {
+            "label": "Care model",
+            "value": "Membership-based concierge internal medicine"
+          },
+          {
+            "label": "Memberships",
+            "value": "VIP Care and Elite Care"
+          },
+          {
+            "label": "First step",
+            "value": "A free 15-minute Look-See"
+          }
+        ],
+        "focus": {
+          "eyebrow": "What adult primary care includes",
+          "heading": "Care for the everyday questions—and the ones that take more thought.",
+          "intro": "Your primary care needs will change over time. The aim is to have a physician who understands where you've been and can help you decide what comes next.",
+          "items": [
+            {
+              "title": "Preventive care and health screenings",
+              "description": "Preventive care is about understanding your risks and making thoughtful decisions before a concern becomes a bigger problem. Dr. Nussbaum helps you consider appropriate screenings, review relevant health history and understand which steps make sense for your age, health and circumstances."
+            },
+            {
+              "title": "Chronic condition management",
+              "description": "Living with diabetes, high blood pressure, elevated cholesterol or other ongoing conditions often means balancing medications, appointments and advice from different sources. Your internist can help keep those pieces connected and review how your treatment is working over time."
+            },
+            {
+              "title": "Medication review",
+              "description": "Medications can interact, overlap or become less appropriate as your health changes. A careful review helps make sure your treatment plan is understood and that questions about side effects, dosage or alternatives are addressed."
+            },
+            {
+              "title": "Personalized health guidance",
+              "description": "Not every health decision has a straightforward answer. Whether you're considering a test, weighing a treatment option or trying to understand a change in how you feel, you have time to talk it through with your physician."
+            },
+            {
+              "title": "Coordination with specialists",
+              "description": "When several clinicians are involved in your care, it helps to have someone looking at the broader picture. Dr. Nussbaum can help you understand recommendations and keep your primary care connected with the rest of your medical team."
+            }
+          ]
+        },
+        "fit": {
+          "eyebrow": "Is concierge primary care right for you?",
+          "heading": "A membership practice may be a good fit if you:",
+          "points": [
+            "Want more time to talk through your health concerns.",
+            "Prefer to reach your physician directly rather than navigate several layers of communication.",
+            "Are managing multiple conditions, medications or specialist relationships.",
+            "Value continuity and want a physician who knows your medical history.",
+            "Want a more proactive approach to preventive care.",
+            "Have an aging parent or family member who may benefit from closer physician involvement."
+          ],
+          "closing": "It may not be the right fit for everyone. The best way to find out is to have a conversation about what you need and how the practice works.",
+          "image": {
+            "src": "/assets/images/doctor-exam.webp",
+            "alt": "Dr. Chris Nussbaum examining a patient with a stethoscope"
+          }
+        },
+        "faq": {
+          "heading": "Common Questions About Concierge Primary Care",
+          "items": [
+            {
+              "ref": "mem-access"
+            },
+            {
+              "ref": "mem-specialists"
+            },
+            {
+              "ref": "mem-insurance"
+            },
+            {
+              "ref": "mem-meet-before"
+            }
+          ]
+        },
+        "cta": {
+          "eyebrow": "A better place to start",
+          "heading": "Let's talk about the kind of care you're looking for.",
+          "paragraphs": [
+            "Choosing a primary care physician is a personal decision. A short conversation can help you understand how concierge medicine works, what membership includes and whether Insight Life Care is right for you."
+          ]
+        }
+      }
+    },
+    {
+      "slug": "second-opinions-complex-care",
+      "number": "02",
+      "title": "Second Opinions & Complex Diagnosis",
+      "summary": "When a diagnosis is unclear or the pieces of your medical history don't seem to fit together, a fresh, thoughtful review can help you understand your options.",
+      "menuDescription": "Thoughtful clinical review for complex diagnoses and treatment decisions.",
+      "ctaLabel": "Explore Second Opinions",
+      "path": "/second-opinions-complex-medical-care",
+      "image": {
+        "src": "/assets/images/specialist-consultation.webp",
+        "alt": "A clinician discussing paperwork on a clipboard during a consultation"
+      },
+      "detail": {
+        "meta": {
+          "title": "Second Opinions & Complex Medical Care in Brandon, FL | Insight Life Care",
+          "description": "Need a second medical opinion in Brandon, FL? Dr. Chris Nussbaum offers thoughtful internal medicine review for complex diagnoses, multiple conditions and difficult medical decisions."
+        },
+        "sections": [
+          "fit",
+          "overview",
+          "process",
+          "highlights",
+          "faq"
+        ],
+        "hero": {
+          "eyebrow": "Complex medical care · Brandon, FL",
+          "heading": "When the medical picture isn't adding up, take another look.",
+          "lead": [
+            "Sometimes the hardest part of a health problem is not finding a doctor. It is getting someone to step back, look at all the information and understand how the pieces fit together.",
+            "You may have seen several specialists, received different explanations or been left with questions about a diagnosis or treatment plan.",
+            "Dr. Chris Nussbaum brings decades of internal medicine and hospital medicine experience to complex medical concerns. He takes the time to review the history, consider the available information and help you understand the questions and decisions in front of you."
+          ],
+          "image": {
+            "src": "/assets/images/specialist-consultation.webp",
+            "alt": "A clinician discussing paperwork on a clipboard during a consultation"
+          },
+          "primaryCta": {
+            "label": "Request a Conversation",
+            "to": "/look-see"
+          }
+        },
+        "facts": [
+          {
+            "value": "1984",
+            "label": "Practicing internal medicine since"
+          },
+          {
+            "value": "FHM",
+            "label": "Fellow of Hospital Medicine"
+          },
+          {
+            "value": "1st",
+            "label": "Hillsborough County's first hospitalist group"
+          }
+        ],
+        "fit": {
+          "eyebrow": "When you need a closer look",
+          "heading": "Sometimes a fresh review can make the picture clearer.",
+          "intro": "A second opinion is not about proving another physician wrong. It is an opportunity to look carefully at the information, understand the reasoning behind a diagnosis and consider whether there are questions or options that deserve further attention.",
+          "listLead": "You may be looking for another perspective because:",
+          "points": [
+            "Your symptoms have continued, but you still don't have a clear explanation.",
+            "You have received different opinions from different specialists.",
+            "You are managing several medical conditions at once.",
+            "Your treatment plan has become complicated.",
+            "You are taking multiple medications and want someone to review how they fit together.",
+            "You have been given a diagnosis or treatment recommendation and want to understand it more fully.",
+            "You are preparing for an important medical decision and want to ask better-informed questions."
+          ],
+          "closing": "These situations deserve time and careful thought."
+        },
+        "overview": {
+          "eyebrow": "A different way to approach a complex medical concern",
+          "heading": "Start with the history, not just the latest symptom.",
+          "paragraphs": [
+            "A medical problem can look very different when someone has the opportunity to review the full history.",
+            "Dr. Nussbaum's approach begins with understanding what has happened so far: your symptoms, previous diagnoses, test results, medications, specialist recommendations and the concerns that remain unresolved.",
+            "From there, he can help you make sense of the information, identify questions that may need further investigation and understand the options available to you.",
+            "The aim is not to promise an immediate answer. It is to give the problem the attention and clinical reasoning it deserves."
+          ]
+        },
+        "process": {
+          "eyebrow": "Second-opinion review",
+          "heading": "What a second-opinion review may involve.",
+          "steps": [
+            {
+              "title": "Understanding your medical history",
+              "description": "A careful conversation about your symptoms, diagnoses, previous treatment and what has brought you to seek another opinion."
+            },
+            {
+              "title": "Reviewing available records",
+              "description": "Relevant medical records, test results, imaging reports, medication lists and specialist notes can help provide a fuller picture."
+            },
+            {
+              "title": "Looking at how the pieces fit together",
+              "description": "When several conditions or specialists are involved, it is important to consider how one part of your health may affect another."
+            },
+            {
+              "title": "Discussing your questions and options",
+              "description": "Dr. Nussbaum can explain his assessment, discuss areas that may need further attention and help you understand possible next steps."
+            },
+            {
+              "title": "Connecting the next steps",
+              "description": "Where appropriate, this may include recommendations for further evaluation, specialist input or follow-up with your existing medical team."
+            }
+          ]
+        },
+        "highlights": [
+          {
+            "tone": "dark",
+            "eyebrow": "Experience that includes the hospital side of medicine",
+            "heading": "Understanding complex care from the inside.",
+            "paragraphs": [
+              "Dr. Nussbaum's experience spans adult primary care and hospital medicine, including years spent building and leading Hillsborough County's first hospitalist group.",
+              "That experience gives him a broader perspective on how medical conditions, treatments and decisions intersect and how important it is for patients to have someone consider the whole picture."
+            ]
+          },
+          {
+            "tone": "light",
+            "eyebrow": "When a hospital stay is part of the story",
+            "heading": "Your care should not become disconnected when you are admitted.",
+            "paragraphs": [
+              "If an Insight Life Care member is hospitalized, Dr. Nussbaum stays involved while the hospitalist team manages day-to-day inpatient care.",
+              "He helps coordinate with the hospital team, shares important medical history, supports patients and families through care decisions, and reviews medication changes and follow-up needs after discharge."
+            ],
+            "emphasis": "The goal is to keep your care connected, from hospital admission through the transition home.",
+            "cta": {
+              "label": "Learn About Hospital Care",
+              "to": "/concierge-primary-care-membership"
+            }
+          }
+        ],
+        "faq": {
+          "heading": "Questions About Second Opinions and Complex Care",
+          "items": [
+            {
+              "ref": "sec-bring"
+            },
+            {
+              "ref": "sec-diagnosis"
+            },
+            {
+              "ref": "sec-specialists"
+            },
+            {
+              "ref": "sec-hospital"
+            },
+            {
+              "ref": "sec-member-required"
+            },
+            {
+              "ref": "sec-parent"
+            }
+          ]
+        },
+        "cta": {
+          "eyebrow": "Start with a conversation",
+          "heading": "You don't have to figure out every question on your own.",
+          "paragraphs": [
+            "If a diagnosis remains unclear, several medical opinions have left you uncertain or a treatment decision deserves another look, start by telling us what's going on.",
+            "The practice can explain whether a second-opinion consultation is appropriate and what information would be needed."
+          ],
+          "label": "Request a Conversation",
+          "to": "/look-see"
+        }
+      }
+    },
+    {
+      "slug": "weight-hormone-management",
+      "number": "03",
+      "title": "Weight & Hormone Management",
+      "summary": "Individualized medical guidance for weight management and hormone-related concerns, informed by your health history and personal goals.",
+      "menuDescription": "Individualized medical guidance informed by your health history.",
+      "ctaLabel": "Explore Weight & Hormone Care",
+      "image": {
+        "src": "/assets/images/nutrition-planning.webp",
+        "alt": "A nutrition planner surrounded by prepared meals and fruit"
+      },
+      "detail": {
+        "meta": {
+          "title": "Weight & Hormone Management in Brandon, FL | Insight Life Care",
+          "description": "Individualized, physician-led guidance for weight management and hormone-related concerns with Dr. Chris Nussbaum at Insight Life Care in Brandon, FL."
+        },
+        "hero": {
+          "eyebrow": "Weight & Hormone Management · Brandon, FL",
+          "heading": "Weight and hormone care that starts with the whole picture.",
+          "lead": [
+            "Changes in weight, energy, sleep or mood rarely have a single cause. They can be connected to medications, ongoing conditions, life stage and family history.",
+            "Dr. Chris Nussbaum looks at those connections first, then helps you decide on an approach that fits your health and your goals."
+          ],
+          "image": {
+            "src": "/assets/images/hormone-consultation.webp",
+            "alt": "A clinician in a white coat meeting with an older man across a desk"
+          }
+        },
+        "facts": [
+          {
+            "value": "1984",
+            "label": "Practicing internal medicine since"
+          },
+          {
+            "value": "1:1",
+            "label": "Guidance from your own physician"
+          },
+          {
+            "value": "15 min",
+            "label": "Complimentary Look-See to start"
+          }
+        ],
+        "overview": {
+          "eyebrow": "Overview",
+          "heading": "Not a program. A plan built around you.",
+          "paragraphs": [
+            "Weight and hormone concerns are often treated as separate problems with quick fixes. In practice, they tend to sit alongside blood pressure, blood sugar, cholesterol, sleep and the medications you already take.",
+            "At Insight Life Care, this care is part of a broader internal medicine relationship. Dr. Nussbaum takes the time to review your history, current medications and relevant test results before discussing options.",
+            "The aim is practical, medically informed guidance you understand, with follow-up as your health and circumstances change."
+          ]
+        },
+        "atAGlance": [
+          {
+            "label": "Who it is for",
+            "value": "Adults with weight or hormone-related concerns"
+          },
+          {
+            "label": "Led by",
+            "value": "Dr. Chris Nussbaum, MD, FHM"
+          },
+          {
+            "label": "Approach",
+            "value": "Individualized, reviewed over time"
+          },
+          {
+            "label": "First step",
+            "value": "A free 15-minute Look-See"
+          }
+        ],
+        "focus": {
+          "eyebrow": "What this care can include",
+          "heading": "Four areas we look at together.",
+          "intro": "Every plan is different, but most conversations touch on some or all of the following.",
+          "items": [
+            {
+              "title": "Medically informed weight management",
+              "description": "Understanding what may be influencing your weight, from metabolism and activity to sleep, stress and existing conditions, and setting goals that are realistic for you."
+            },
+            {
+              "title": "Hormone-related concerns",
+              "description": "Talking through symptoms that may relate to hormone changes, and deciding with your physician whether further evaluation makes sense."
+            },
+            {
+              "title": "Metabolic and heart health",
+              "description": "Keeping weight and hormone decisions connected to blood pressure, blood sugar and cholesterol, so one part of your care does not work against another."
+            },
+            {
+              "title": "Medication review",
+              "description": "Some medications can affect weight, appetite or energy. A careful review helps make sure your treatment plan fits together."
+            }
+          ]
+        },
+        "process": {
+          "eyebrow": "How it works",
+          "heading": "A steady, step-by-step approach.",
+          "intro": "There is no one-size-fits-all protocol. This is the general shape of the process.",
+          "steps": [
+            {
+              "title": "Talk through your history",
+              "description": "A conversation about your health history, current symptoms, medications and what you would like to change."
+            },
+            {
+              "title": "Review the information",
+              "description": "Relevant records and test results are reviewed. Further testing may be recommended when it would help."
+            },
+            {
+              "title": "Agree on a plan",
+              "description": "Dr. Nussbaum explains his assessment and the options available, and you decide together what makes sense."
+            },
+            {
+              "title": "Follow up and adjust",
+              "description": "Progress is reviewed over time and the plan is adjusted as your health and goals change."
+            }
+          ]
+        },
+        "fit": {
+          "eyebrow": "Is this right for you?",
+          "heading": "This care may be a good fit if you:",
+          "points": [
+            "Have tried to manage your weight on your own and want medical guidance.",
+            "Have noticed changes in energy, sleep or mood and want to understand why.",
+            "Are managing a condition such as diabetes or high blood pressure alongside weight concerns.",
+            "Take several medications and want to know how they may be affecting you.",
+            "Prefer a physician who knows your history over a stand-alone program."
+          ],
+          "closing": "If you are not sure, the Look-See is a good place to ask. It is an introductory conversation, not a medical appointment.",
+          "image": {
+            "src": "/assets/images/nutrition-planning.webp",
+            "alt": "A nutrition planner surrounded by prepared meals and fruit"
+          }
+        },
+        "faq": {
+          "heading": "Questions about weight and hormone care",
+          "items": [
+            {
+              "id": "wh-program",
+              "question": "Is this a stand-alone weight-loss program?",
+              "answer": "No. Weight and hormone guidance is provided as part of Dr. Nussbaum's broader internal medicine care, with your full health history in view. The practice can explain how it is offered alongside membership."
+            },
+            {
+              "id": "wh-labs",
+              "question": "Will I need lab work?",
+              "answer": "It depends on your history and concerns. Dr. Nussbaum may recommend testing when it would help clarify what is going on. Recommendations are made on an individual basis."
+            },
+            {
+              "id": "wh-look-see",
+              "question": "Can I ask about this during the Look-See?",
+              "answer": "Yes. The complimentary 15-minute Look-See is a good time to ask how weight and hormone concerns are approached at Insight Life Care. It is an introductory conversation, not a medical consultation."
+            },
+            {
+              "ref": "mem-insurance"
+            }
+          ]
+        },
+        "cta": {
+          "eyebrow": "Start with a conversation",
+          "heading": "Ask how weight and hormone care could work for you.",
+          "paragraphs": [
+            "Meet Dr. Nussbaum, share what you have been experiencing and learn how the practice works. There is no pressure to join."
+          ]
+        }
+      }
+    },
+    {
+      "slug": "house-calls-hospital-care",
+      "number": "04",
+      "title": "House Calls & Hospital Care",
+      "summary": "Additional support for eligible patients who need care at home, as well as physician coordination and continuity when a hospital stay occurs.",
+      "menuDescription": "Support at home for eligible members and coordinated hospital involvement.",
+      "ctaLabel": "Explore House Calls & Hospital Care",
+      "image": {
+        "src": "/assets/images/house-calls.webp",
+        "alt": "A clinician in blue scrubs talking with an older man on a sofa"
+      },
+      "detail": {
+        "meta": {
+          "title": "House Calls & Hospital Care in Brandon, FL | Insight Life Care",
+          "description": "House-call support for eligible Elite Care members and continued physician involvement during hospital stays with Dr. Chris Nussbaum at Insight Life Care."
+        },
+        "hero": {
+          "eyebrow": "House Calls & Hospital Care · Brandon, FL",
+          "heading": "Care that stays connected, at home and in the hospital.",
+          "lead": [
+            "For eligible members, care can extend beyond the office: house calls when getting to an appointment is difficult, and a physician who stays involved if a hospital stay occurs.",
+            "The goal is simple. Your care should not become disconnected when your circumstances change."
+          ],
+          "image": {
+            "src": "/assets/images/house-calls.webp",
+            "alt": "A clinician in blue scrubs talking with an older man on a sofa"
+          }
+        },
+        "facts": [
+          {
+            "value": "Elite",
+            "label": "House calls included with Elite Care"
+          },
+          {
+            "value": "FHM",
+            "label": "Fellow of Hospital Medicine"
+          },
+          {
+            "value": "3",
+            "label": "Counties served: Hillsborough, Pasco, Polk"
+          }
+        ],
+        "overview": {
+          "eyebrow": "Overview",
+          "heading": "Two kinds of support, one physician.",
+          "paragraphs": [
+            "Elite Care includes additional house-call support for eligible members, subject to location, medical need and the practice's arrangements.",
+            "When a member is admitted to the hospital, a hospitalist team manages day-to-day inpatient care. Dr. Nussbaum stays involved by coordinating with the hospital team, communicating with the patient and family, and helping with follow-up after discharge.",
+            "His experience includes years spent building and leading Hillsborough County's first hospitalist group, so he understands how hospital care works from the inside."
+          ]
+        },
+        "atAGlance": [
+          {
+            "label": "House calls",
+            "value": "Elite Care members, where eligible"
+          },
+          {
+            "label": "Hospital care",
+            "value": "Coordination for all members"
+          },
+          {
+            "label": "Service area",
+            "value": "Hillsborough, Pasco and Polk counties"
+          },
+          {
+            "label": "Emergencies",
+            "value": "Call 911 or go to the nearest ER"
+          }
+        ],
+        "focus": {
+          "eyebrow": "What this care can include",
+          "heading": "Support where you need it.",
+          "intro": "The exact scope is explained during membership discussions.",
+          "items": [
+            {
+              "title": "House calls for eligible members",
+              "description": "Visits at home as part of Elite Care membership, subject to location, medical need and the practice's arrangements."
+            },
+            {
+              "title": "Coordination with the hospital team",
+              "description": "Dr. Nussbaum works with the hospitalist team and shares important medical history so decisions are made with the full picture."
+            },
+            {
+              "title": "Support for patients and families",
+              "description": "Clear communication during the stay and help thinking through care decisions, with visits when appropriate."
+            },
+            {
+              "title": "The transition home",
+              "description": "Reviewing medication changes and follow-up needs after discharge, so nothing is lost between the hospital and home."
+            }
+          ]
+        },
+        "process": {
+          "eyebrow": "If a hospital stay occurs",
+          "heading": "From admission through the transition home.",
+          "intro": "What continued physician involvement typically looks like for members.",
+          "steps": [
+            {
+              "title": "Admission",
+              "description": "Dr. Nussbaum coordinates with the hospital team and shares the medical history that matters."
+            },
+            {
+              "title": "During the stay",
+              "description": "The hospitalist team manages daily care while he stays in touch with you, your family and the team."
+            },
+            {
+              "title": "Discharge",
+              "description": "Medication changes and follow-up instructions are reviewed so the plan is clear before you leave."
+            },
+            {
+              "title": "Back home",
+              "description": "Follow-up continues in primary care, and house calls may be available for eligible Elite Care members."
+            }
+          ]
+        },
+        "fit": {
+          "eyebrow": "Who it helps",
+          "heading": "This support may matter most if you:",
+          "points": [
+            "Find it difficult to travel to the office because of health or mobility.",
+            "Are managing several conditions and have been hospitalized before.",
+            "Care for an aging parent or family member who needs closer physician involvement.",
+            "Want one physician who knows your history to stay involved through a hospital stay."
+          ],
+          "closing": "House-call eligibility and the scope of hospital involvement are confirmed with the practice before enrollment.",
+          "image": {
+            "src": "/assets/images/senior-couple.webp",
+            "alt": "An older couple smiling together"
+          }
+        },
+        "faq": {
+          "heading": "Questions about house calls and hospital care",
+          "items": [
+            {
+              "id": "hc-eligible",
+              "question": "Who is eligible for house calls?",
+              "answer": "House calls are part of Elite Care membership and are available to eligible members, subject to location, medical need and the practice's arrangements. The practice can confirm eligibility during membership discussions."
+            },
+            {
+              "ref": "mem-hospital"
+            },
+            {
+              "ref": "sec-hospital"
+            },
+            {
+              "id": "hc-emergency",
+              "question": "Do house calls replace emergency care?",
+              "answer": "No. House calls are not an emergency service. If you are experiencing a medical emergency, call 911 or go to the nearest emergency department."
+            }
+          ]
+        },
+        "cta": {
+          "eyebrow": "Talk with the practice",
+          "heading": "Find out whether Elite Care is the right fit.",
+          "paragraphs": [
+            "Ask about house-call eligibility, how hospital coordination works and what membership includes. There is no pressure to join."
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import type { FaqItem } from '../data/content';
 
+export type FaqEntry = Pick<FaqItem, 'id' | 'question' | 'answer' | 'isPendingPolicy'>;
+
 interface FaqAccordionProps {
-  items: FaqItem[];
+  items: FaqEntry[];
   defaultOpenFirst?: boolean;
 }
 
