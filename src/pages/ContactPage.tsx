@@ -3,10 +3,10 @@ import { Phone } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { EditorialButton } from '../components/EditorialButton';
 import { ImageWithFallback } from '../components/ImageWithFallback';
-import { FaqAccordion } from '../components/FaqAccordion';
 import { LookSeeForm } from '../components/LookSeeForm';
 import { BrandonAreaCard } from '../components/BrandonAreaCard';
 import { Reveal } from '../components/Reveal';
+import { CtaBand, FaqSection, PageHero } from '../components/PageSections';
 import { SITE_CONFIG } from '../config/siteConfig';
 import {
   CONTACT_CONTENT,
@@ -20,41 +20,24 @@ export const ContactPage: React.FC = () => {
       <PageMeta title={SEO_METADATA.contact.title} description={SEO_METADATA.contact.description} />
 
       {/* 01. HERO */}
-      <section className="ilc-section bg-brand-light-gradient">
-        <div className="ilc-container">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-            <Reveal immediate yOffset={14} className="lg:col-span-6 flex flex-col gap-6">
-              <p className="ilc-eyebrow text-brand-deep-blue">{CONTACT_CONTENT.hero.eyebrow}</p>
-              <h1 className="font-editorial text-[40px] font-light leading-[1.12] text-brand-navy sm:text-[54px] lg:text-[68px]">
-                {CONTACT_CONTENT.hero.heading}
-              </h1>
-              <div className="flex flex-col gap-4 text-[17px] leading-[1.72] text-body-text">
-                {CONTACT_CONTENT.hero.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <div className="pt-2">
-                <EditorialButton
-                  to={SITE_CONFIG.configurableLinks.primaryLookSeeCta}
-                  variant="primary"
-                >
-                  {CONTACT_CONTENT.hero.ctaLabel}
-                </EditorialButton>
-              </div>
-            </Reveal>
-
-            <Reveal immediate delay={0.12} yOffset={16} className="lg:col-span-6">
-              <ImageWithFallback
-                src={SITE_CONFIG.images.contactPhone.src}
-                alt={SITE_CONFIG.images.contactPhone.alt}
-                aspectRatioClass="aspect-[4/3]"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: 'Home', to: SITE_CONFIG.routes.home }, { label: 'Contact' }]}
+        eyebrow={CONTACT_CONTENT.hero.eyebrow}
+        title={CONTACT_CONTENT.hero.heading}
+        lead={CONTACT_CONTENT.hero.paragraphs}
+        image={SITE_CONFIG.images.contactPhone}
+        actions={
+          <>
+            <EditorialButton to={SITE_CONFIG.configurableLinks.primaryLookSeeCta} variant="primary">
+              {CONTACT_CONTENT.hero.ctaLabel}
+            </EditorialButton>
+            <EditorialButton href={SITE_CONFIG.contact.phoneHref} variant="secondary" showArrow={false}>
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span className="tabular-nums">{SITE_CONFIG.contact.phoneDisplay}</span>
+            </EditorialButton>
+          </>
+        }
+      />
 
       {/* 02. YOUR FIRST STEP: THE 15-MINUTE LOOK-SEE */}
       <section className="ilc-section bg-bg-main">
@@ -140,83 +123,54 @@ export const ContactPage: React.FC = () => {
 
       {/* 04. NOT READY TO REQUEST A LOOK-SEE? */}
       <section className="ilc-section bg-bg-main">
-        <Reveal className="mx-auto max-w-[960px] px-5">
-          <div className="rounded-editorial border border-border-default bg-bg-soft-blue p-8 md:p-12 flex flex-col gap-5">
-            <p className="ilc-eyebrow text-brand-deep-blue">{CONTACT_CONTENT.notReady.eyebrow}</p>
-            <h2 className="font-editorial text-[32px] font-normal leading-[1.15] text-brand-navy sm:text-[40px]">
-              {CONTACT_CONTENT.notReady.heading}
-            </h2>
-            <p className="text-[17px] leading-[1.72] text-body-text">
-              {CONTACT_CONTENT.notReady.paragraph}
-            </p>
-            <div className="pt-1">
-              <a
-                href={SITE_CONFIG.contact.phoneHref}
-                className="ilc-primary-button inline-flex items-center gap-3 rounded-editorial px-6 py-3.5 text-[15px] transition-colors duration-300"
-              >
-                <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="tabular-nums">
-                  Call Insight Life Care: {SITE_CONFIG.contact.phoneDisplay}
-                </span>
-              </a>
+        <div className="ilc-container">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-8 rounded-[20px] border border-border-default bg-bg-soft-blue p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-14 lg:p-14">
+              <div className="flex flex-col gap-5 lg:col-span-7">
+                <p className="ilc-eyebrow text-brand-deep-blue">{CONTACT_CONTENT.notReady.eyebrow}</p>
+                <h2 className="font-editorial text-[32px] font-normal leading-[1.12] text-brand-navy sm:text-[42px]">
+                  {CONTACT_CONTENT.notReady.heading}
+                </h2>
+                <p className="text-[17px] leading-[1.72] text-body-text">
+                  {CONTACT_CONTENT.notReady.paragraph}
+                </p>
+                <p className="border-t border-border-default pt-5 text-[15.5px] leading-[1.7] text-body-text">
+                  {CONTACT_CONTENT.notReady.familyNote}
+                </p>
+              </div>
+              <div className="lg:col-span-5 lg:justify-self-end">
+                <a
+                  href={SITE_CONFIG.contact.phoneHref}
+                  className="group flex items-center gap-4 rounded-editorial border border-border-default bg-bg-card p-5 transition-[border-color,box-shadow] duration-300 hover:border-brand-blue hover:shadow-ilc-card sm:p-6"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-deep-blue text-white transition-transform duration-300 group-hover:scale-105">
+                    <Phone className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-body-text">
+                      Call Insight Life Care
+                    </span>
+                    <span className="font-editorial text-[30px] leading-tight text-brand-navy tabular-nums">
+                      {SITE_CONFIG.contact.phoneDisplay}
+                    </span>
+                  </span>
+                </a>
+              </div>
             </div>
-            <p className="border-t border-border-default pt-5 text-[15.5px] leading-[1.7] text-body-text">
-              {CONTACT_CONTENT.notReady.familyNote}
-            </p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
       {/* 05. A FEW THINGS YOU MAY WANT TO KNOW */}
-      <section className="ilc-section bg-bg-blue-tint">
-        <Reveal className="mx-auto max-w-[1000px] px-5">
-          <div className="mb-10 flex flex-col gap-3">
-            <p className="ilc-eyebrow text-brand-deep-blue">Common Questions</p>
-            <h2 className="font-editorial text-[34px] font-normal leading-[1.15] text-brand-navy sm:text-[44px]">
-              {CONTACT_CONTENT.faqHeading}
-            </h2>
-          </div>
-
-          <FaqAccordion items={CONTACT_FAQS} defaultOpenFirst />
-        </Reveal>
-      </section>
+      <FaqSection eyebrow="Common questions" heading={CONTACT_CONTENT.faqHeading} items={CONTACT_FAQS} className="bg-bg-blue-tint" />
 
       {/* 06. FINAL INVITATION */}
-      <section className="ilc-section bg-bg-main">
-        <Reveal className="mx-auto max-w-[820px] px-5 text-center flex flex-col items-center gap-5">
-          <p className="ilc-eyebrow text-brand-deep-blue">{CONTACT_CONTENT.finalInvitation.eyebrow}</p>
-          <h2 className="font-editorial text-[36px] font-normal leading-[1.14] text-brand-navy sm:text-[48px]">
-            {CONTACT_CONTENT.finalInvitation.heading}
-          </h2>
-          <div className="flex flex-col gap-3 text-[17px] leading-[1.72] text-body-text">
-            {CONTACT_CONTENT.finalInvitation.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <div className="pt-3">
-            <EditorialButton
-              to={SITE_CONFIG.configurableLinks.primaryLookSeeCta}
-              variant="primary"
-            >
-              {CONTACT_CONTENT.finalInvitation.ctaLabel}
-            </EditorialButton>
-          </div>
-          <div className="pt-4 text-[14.5px] text-body-text flex flex-col gap-1">
-            <p className="font-semibold text-brand-navy">{SITE_CONFIG.brand.name}</p>
-            <p>
-              {SITE_CONFIG.brand.descriptor} · {SITE_CONFIG.brand.locationShort}
-            </p>
-            <p>
-              <a
-                href={SITE_CONFIG.contact.phoneHref}
-                className="tabular-nums font-medium text-brand-deep-blue underline underline-offset-4 transition-colors hover:text-brand-blue-hover"
-              >
-                {SITE_CONFIG.contact.phoneDisplay}
-              </a>
-            </p>
-          </div>
-        </Reveal>
-      </section>
+      <CtaBand
+        eyebrow={CONTACT_CONTENT.finalInvitation.eyebrow}
+        heading={CONTACT_CONTENT.finalInvitation.heading}
+        paragraphs={CONTACT_CONTENT.finalInvitation.paragraphs}
+        ctaLabel={CONTACT_CONTENT.finalInvitation.ctaLabel}
+      />
     </>
   );
 };
