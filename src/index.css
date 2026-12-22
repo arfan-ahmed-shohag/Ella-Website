@@ -12,6 +12,13 @@
   --ilc-button-blue: #0078b0;
   --ilc-button-blue-hover: #006ba3;
   --ilc-green-text: #446a19;
+  /* Logo green, darkened just enough to read as large text on white. */
+  --ilc-green-display: #5e9a2b;
+  /* Light tint of the logo green for small text on the deep-blue band. */
+  --ilc-green-light: #c2e696;
+  /* Deep shades of the logo blue for the dark band (replaces navy). */
+  --ilc-band-from: #004b6e;
+  --ilc-band-to: #006c9e;
   --ilc-body: #375467;
   --ilc-placeholder: #536e7e;
   --ilc-focus-ring: var(--ilc-deep-blue);
@@ -39,8 +46,8 @@
   --ilc-google-yellow: #fbbc05;
   --ilc-google-red: #ea4335;
 
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --ilc-container-max: 1280px;
   --ilc-px: 20px;
@@ -51,13 +58,14 @@
 }
 
 @theme inline {
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --color-brand-blue: var(--ilc-blue);
   --color-brand-blue-hover: var(--ilc-blue-hover);
   --color-brand-green: var(--ilc-green);
   --color-brand-green-text: var(--ilc-green-text);
+  --color-brand-green-light: var(--ilc-green-light);
   --color-brand-navy: var(--ilc-navy);
   --color-brand-deep-blue: var(--ilc-deep-blue);
 
@@ -102,16 +110,22 @@ h3,
 h4,
 .font-editorial {
   font-family: var(--font-serif);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  /* Keeps Marcellus (logo-style serif) at the visual size the layout was tuned for. */
+  font-size-adjust: 0.42;
   text-wrap: balance;
 }
 
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Standardized Responsive Container, Section Rhythm, Global Surfaces & Shadows */
 @layer components {
+  /* One container for every section: 1280px max, 20px side padding on every device. */
   .ilc-container {
+    box-sizing: border-box;
     width: 100%;
     max-width: var(--ilc-container-max);
     margin-inline: auto;
@@ -134,13 +148,79 @@ h4,
     }
   }
 
+  /* Small capitals in the logo's serif, like "CONCIERGE MEDICAL CENTERS". */
   .ilc-eyebrow {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.2em;
     line-height: 1.4;
+  }
+
+  /* Script accent echoing the logo's "Life Care". */
+  .ilc-script {
+    font-family: "Great Vibes", "Brush Script MT", cursive;
+    font-size: 1.2em;
+    font-style: normal;
+    font-weight: 400;
+    font-size-adjust: none;
+    line-height: 0.9;
+    letter-spacing: 0;
+    color: var(--ilc-green-display);
+    padding-inline-end: 0.08em;
+  }
+
+  .ilc-eyebrow::before {
+    content: "";
+    flex-shrink: 0;
+    width: 28px;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.55;
+  }
+
+  .ilc-eyebrow-plain::before {
+    display: none;
+  }
+
+  /* Shared button motion: a small lift and a soft shadow, nothing louder. */
+  .ilc-btn {
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      border-color 300ms ease,
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms ease;
+  }
+
+  .ilc-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px -16px rgb(var(--ilc-shadow-navy) / 0.55);
+  }
+
+  .ilc-btn:active {
+    transform: translateY(0);
+  }
+
+  /* Deep navy band used for calls to action and the membership summary. */
+  .ilc-band-dark {
+    position: relative;
+    background-color: var(--ilc-band-from);
+    background-image: linear-gradient(135deg, var(--ilc-band-from) 0%, var(--ilc-band-to) 100%);
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .ilc-band-dark::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background-image: linear-gradient(90deg, var(--ilc-blue), var(--ilc-green));
   }
 
   .bg-brand-light-gradient {
