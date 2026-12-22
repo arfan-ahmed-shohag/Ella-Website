@@ -4,6 +4,7 @@ import { PageMeta } from '../components/PageMeta';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { LookSeeForm } from '../components/LookSeeForm';
 import { Reveal } from '../components/Reveal';
+import { Breadcrumbs } from '../components/PageSections';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { CONTACT_CONTENT, SEO_METADATA } from '../data/content';
 
@@ -16,15 +17,20 @@ export const LookSeePage: React.FC = () => {
     <>
       <PageMeta title={SEO_METADATA.lookSee.title} description={SEO_METADATA.lookSee.description} />
 
-      <section className="ilc-section bg-brand-light-gradient">
+      <section className="bg-brand-light-gradient pt-6 pb-14 md:pt-8 md:pb-20 lg:pb-24">
         <div className="ilc-container">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+          <Reveal immediate yOffset={8}>
+            <Breadcrumbs
+              items={[{ label: 'Home', to: SITE_CONFIG.routes.home }, { label: 'Request a Look-See' }]}
+            />
+          </Reveal>
+          <div className="mt-8 grid grid-cols-1 gap-12 md:mt-10 lg:grid-cols-12 lg:items-start lg:gap-14">
             <Reveal immediate yOffset={14} className="lg:col-span-6 flex flex-col gap-6">
               <p className="ilc-eyebrow text-brand-deep-blue">
-                COMPLIMENTARY 15-MINUTE LOOK-SEE · PROVISIONAL LANDING PAGE
+                Complimentary 15-minute Look-See
               </p>
 
-              <h1 className="font-editorial text-[40px] font-light leading-[1.12] text-brand-navy sm:text-[54px] lg:text-[62px]">
+              <h1 className="font-editorial text-[40px] font-normal leading-[1.06] tracking-[-0.015em] text-brand-navy sm:text-[54px] lg:text-[62px]">
                 {CONTACT_CONTENT.lookSeeGuide.heading}
               </h1>
 
