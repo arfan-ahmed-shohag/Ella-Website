@@ -5,6 +5,8 @@
  * and optimized WebP image asset paths here when official assets arrive.
  */
 
+import servicesData from '../data/services.json';
+
 export interface NavItem {
   label: string;
   to: string;
@@ -42,7 +44,7 @@ export const SITE_CONFIG = {
     name: 'Insight Life Care',
     wordmarkUpper: 'INSIGHT LIFE CARE',
     monogram: 'ILC',
-    descriptor: 'Concierge Medical Centers',
+    descriptor: 'Concierge Internal Medicine',
     tagline: 'For the life you want to keep living.',
     locationShort: 'Brandon, Florida',
     copyright: '© 2026 Insight Life Care. All rights reserved.',
@@ -92,8 +94,17 @@ export const SITE_CONFIG = {
   configurableLinks: {
     primaryLookSeeCta: '/look-see',
     secondOpinionConversationCta: '/look-see', // Pending confirmation: /contact or /look-see
-    googleReviewsProfileUrl: null as string | null, // Set to verified Google Reviews URL once supplied
-    verifiedDirectionsUrl: null as string | null, // Set to verified Google Maps directions URL once supplied
+    // Opens the practice's Google listing (reviews) from a Maps search on the office address.
+    // Replace with the exact Google Business Profile reviews URL when the practice supplies it.
+    googleReviewsProfileUrl:
+      'https://www.google.com/maps/search/?api=1&query=Insight+Life+Care+500+Vonderburg+Dr+Ste+214+Brandon+FL+33511' as
+        | string
+        | null,
+    // Google Maps directions to the office address.
+    verifiedDirectionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=500+Vonderburg+Dr+Ste+214,+Brandon,+FL+33511' as
+        | string
+        | null,
   },
 
   // Pending client business policies, pricing, and configuration notes
@@ -104,7 +115,7 @@ export const SITE_CONFIG = {
       'Medicare and insurance participation details are confirmed directly with the practice prior to enrollment. Contact our Brandon office at (813) 689-2961 to review how membership works alongside your existing coverage.',
     officeHours: 'Confirmed directly with the practice — call (813) 689-2961.',
     directionsAndParking:
-      'Verified Google Maps directions link and building parking instructions for West Tower (500 Vonderburg Drive) are pending client confirmation.',
+      'West Tower, 500 Vonderburg Drive, Suite 214. For parking details, call the office at (813) 689-2961.',
     secondOpinionNonMemberPolicy:
       'Second-opinion availability for non-members and any applicable consultation fee are confirmed directly when speaking with the practice.',
     lookSeeFormPlacement:
@@ -175,26 +186,11 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Services',
     to: SITE_CONFIG.routes.services,
     children: [
-      {
-        label: 'Adult Primary Care',
-        to: SITE_CONFIG.routes.membership,
-        description: 'Personalized concierge internal medicine and ongoing primary care.',
-      },
-      {
-        label: 'Second Opinions & Complex Medical Care',
-        to: SITE_CONFIG.routes.secondOpinions,
-        description: 'Thoughtful clinical review for complex diagnoses and treatment decisions.',
-      },
-      {
-        label: 'Weight & Hormone Management',
-        to: SITE_CONFIG.routes.weightHormone,
-        description: 'Individualized medical guidance informed by your health history.',
-      },
-      {
-        label: 'House Calls & Hospital Care',
-        to: SITE_CONFIG.routes.houseCallsHospital,
-        description: 'Support at home for eligible members and coordinated hospital involvement.',
-      },
+      ...servicesData.services.map((s) => ({
+        label: s.title,
+        to: 'path' in s && s.path ? s.path : `/services/${s.slug}`,
+        description: s.menuDescription,
+      })),
       {
         label: 'View All Services',
         to: SITE_CONFIG.routes.services,

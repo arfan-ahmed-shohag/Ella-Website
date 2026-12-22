@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X, Phone } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowRight, ChevronDown, Menu, X, Phone } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { SERVICES, isServicePath } from '../data/services';
 import { Logo } from './Logo';
 import { NAV_ITEMS, SITE_CONFIG } from '../config/siteConfig';
 
@@ -177,10 +178,7 @@ export const Header: React.FC = () => {
           >
             {NAV_ITEMS.map((item) => {
               if (item.children) {
-                const isServicesRoute =
-                  pathname === SITE_CONFIG.routes.services ||
-                  pathname.startsWith('/services') ||
-                  pathname === SITE_CONFIG.routes.secondOpinions;
+                const isServicesRoute = isServicePath(pathname);
 
                 return (
                   <div
@@ -218,31 +216,58 @@ export const Header: React.FC = () => {
                       />
                     </button>
 
-                    {isServicesOpen && (
-                      <div
-                        className="absolute left-0 top-full mt-1 w-[330px] rounded-editorial border border-border-default bg-bg-card p-2.5 shadow-sm"
-                        role="menu"
-                      >
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.label}
-                            to={child.to}
-                            role="menuitem"
-                            onClick={() => setIsServicesOpen(false)}
-                            className="block rounded-[3px] px-3.5 py-2.5 transition-colors hover:bg-bg-soft-blue"
+                    <AnimatePresence>
+                      {isServicesOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 6 }}
+                          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute left-1/2 top-full w-[600px] -translate-x-1/2 pt-3"
+                        >
+                          <div
+                            className="overflow-hidden rounded-editorial border border-border-default bg-bg-card shadow-[0_28px_60px_-28px_rgb(11_43_61/0.35)]"
+                            role="menu"
                           >
-                            <span className="block text-[14px] font-medium text-brand-navy">
-                              {child.label}
-                            </span>
-                            {child.description && (
-                              <span className="mt-0.5 block text-[12.5px] leading-snug text-body-text">
-                                {child.description}
-                              </span>
-                            )}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
+                            <div className="grid grid-cols-2 gap-1 p-3">
+                              {SERVICES.map((service) => (
+                                <Link
+                                  key={service.slug}
+                                  to={service.to}
+                                  role="menuitem"
+                                  onClick={() => setIsServicesOpen(false)}
+                                  className="group/item flex gap-3.5 rounded-[8px] p-3.5 transition-colors hover:bg-bg-soft-blue"
+                                >
+                                  <span className="pt-0.5 tabular-nums text-[11.5px] font-semibold tracking-[0.14em] text-brand-green-text">
+                                    {service.number}
+                                  </span>
+                                  <span className="flex flex-col gap-1">
+                                    <span className="text-[14px] font-semibold leading-snug text-brand-navy group-hover/item:text-brand-deep-blue">
+                                      {service.title}
+                                    </span>
+                                    <span className="text-[12.5px] leading-snug text-body-text">
+                                      {service.menuDescription}
+                                    </span>
+                                  </span>
+                                </Link>
+                              ))}
+                            </div>
+                            <Link
+                              to={SITE_CONFIG.routes.services}
+                              role="menuitem"
+                              onClick={() => setIsServicesOpen(false)}
+                              className="group/all flex items-center justify-between border-t border-border-subtle bg-bg-soft-blue px-6 py-3.5 text-[13.5px] font-semibold text-brand-deep-blue transition-colors hover:text-brand-blue-hover"
+                            >
+                              <span>View all services</span>
+                              <ArrowRight
+                                className="h-4 w-4 transition-transform duration-300 group-hover/all:translate-x-1"
+                                aria-hidden="true"
+                              />
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               }
@@ -280,7 +305,7 @@ export const Header: React.FC = () => {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to={SITE_CONFIG.configurableLinks.primaryLookSeeCta}
-              className="ilc-primary-button hidden shrink-0 items-center justify-center whitespace-nowrap rounded-editorial px-3.5 py-2 text-[12.5px] transition-colors duration-300 lg:inline-flex xl:px-4 xl:py-2.5 xl:text-[13.5px]"
+              className="ilc-btn ilc-primary-button hidden shrink-0 items-center justify-center whitespace-nowrap rounded-editorial px-3.5 py-2 text-[12.5px] transition-colors duration-300 lg:inline-flex xl:px-4 xl:py-2.5 xl:text-[13.5px]"
             >
               Request Your Free 15-Minute Look-See
             </Link>
